@@ -130,6 +130,7 @@ input[type=range]{width:100%;height:56px;accent-color:#8b5cf6}
   <div id="player-lyrics"></div>
   <div class="card center">
     <p><b>🎙️ Singing meter</b></p>
+    <div class="sky" style="height:180px;min-height:180px"><div class="star-me" id="player-star" style="bottom:45%;left:50%">🌟</div></div>
     <div class="meter"><div class="meterfill" id="pitch-fill"></div></div>
     <p id="pitch-label" style="font-size:26px;font-weight:900;margin:6px 0">Tap the button, then sing!</p>
     <button class="btn blue" id="pitch-btn" onclick="togglePitchMeter()">🎙️ Turn on my voice meter</button>
@@ -619,6 +620,7 @@ function togglePitchMeter(){
       var m = freqToMidi(f);
       var pct = Math.max(4, Math.min(100, (m-52)/(79-52)*100));
       document.getElementById("pitch-fill").style.width = pct+"%";
+      document.getElementById("player-star").style.bottom = Math.max(8, Math.min(82, pct))+"%";
       label.textContent = "🎵 " + midiName(m) + " 🎵";
     }
   }).then(function(ok){
