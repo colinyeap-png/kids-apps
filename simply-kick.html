@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Simply Kick</title>
+<meta name="apple-mobile-web-app-title" content="Simply Kick">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#16a34a">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316a34a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316a34a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #bbf7d0 0%, #86efac 45%, #4ade80 100%);
+    color: #14532d;
+    min-height: 100vh;
+    min-height: 100dvh;
+    touch-action: manipulation;
+    overflow-x: hidden;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  button { font-family: inherit; touch-action: manipulation; cursor: pointer; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 40px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  h1.logo { text-align: center; font-size: clamp(42px, 10vw, 72px); margin: 18px 0 2px; letter-spacing: 1px; color: #14532d; text-shadow: 0 3px 0 rgba(255,255,255,.7); }
+  .tagline { text-align: center; font-size: clamp(17px, 4vw, 22px); font-weight: 700; color: #166534; margin: 0 0 22px; }
+  .ball-hero { text-align: center; font-size: clamp(64px, 16vw, 110px); line-height: 1.1; }
+  .who { text-align: center; font-size: clamp(24px, 6vw, 34px); font-weight: 900; margin: 10px 0 16px; }
+  .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px) { .profiles { grid-template-columns: 1fr; } }
+  .profile-card {
+    border: 5px solid #fff; border-radius: 28px; padding: 26px 14px 22px; text-align: center;
+    color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.18); min-height: 230px; width: 100%;
+  }
+  .profile-card:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .profile-card.p0 { background: linear-gradient(160deg, #2563eb, #1d4ed8); }
+  .profile-card.p1 { background: linear-gradient(160deg, #db2777, #9d174d); }
+  .profile-face { font-size: 72px; line-height: 1.1; }
+  .profile-name { font-size: clamp(30px, 7vw, 42px); font-weight: 900; margin: 6px 0 2px; word-break: break-word; }
+  .profile-sub { font-size: 18px; font-weight: 700; opacity: .95; }
+  .profile-stats { margin-top: 12px; font-size: 17px; font-weight: 800; background: rgba(255,255,255,.22); border-radius: 999px; padding: 7px 12px; display: inline-block; }
+  .topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .topbar .spacer { flex: 1; }
+  .pill-btn {
+    border: 3px solid #fff; background: #fff; color: #166534; font-weight: 900; font-size: 17px;
+    border-radius: 999px; padding: 10px 18px; box-shadow: 0 4px 0 rgba(0,0,0,.15); min-height: 48px;
+  }
+  .pill-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+  .parent-btn { opacity: .85; font-size: 14px; padding: 8px 14px; min-height: 40px; }
+  .hello { font-size: clamp(28px, 7vw, 42px); font-weight: 900; margin: 4px 0 2px; }
+  .subhello { font-size: 18px; font-weight: 700; color: #166534; margin: 0 0 14px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.92); border-radius: 20px; padding: 12px 8px; text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .stat .big { font-size: clamp(24px, 6vw, 34px); font-weight: 900; }
+  .stat .lab { font-size: 13px; font-weight: 800; color: #15803d; text-transform: uppercase; letter-spacing: .5px; }
+  .upnext {
+    width: 100%; text-align: left; border: 5px solid #facc15; border-radius: 28px; padding: 18px 20px;
+    background: linear-gradient(150deg, #fef9c3, #fde68a); color: #713f12; box-shadow: 0 8px 0 rgba(0,0,0,.18); margin-bottom: 22px;
+  }
+  .upnext:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .upnext .kicker { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: #b45309; }
+  .upnext .title { font-size: clamp(26px, 6vw, 38px); font-weight: 900; margin: 2px 0; }
+  .upnext .desc { font-size: 17px; font-weight: 700; }
+  .level-head { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 10px; flex-wrap: wrap; }
+  .level-head .lv { background: #14532d; color: #fff; font-weight: 900; border-radius: 999px; padding: 5px 14px; font-size: 16px; }
+  .level-head .lvname { font-size: clamp(22px, 5vw, 30px); font-weight: 900; }
+  .level-head .lvstars { font-weight: 800; color: #166534; }
+  .drill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .drill-grid { grid-template-columns: 1fr; } }
+  .drill-card {
+    text-align: left; border: 4px solid #fff; background: rgba(255,255,255,.95); border-radius: 24px;
+    padding: 16px; box-shadow: 0 6px 0 rgba(0,0,0,.14); color: #14532d; width: 100%; min-height: 132px;
+  }
+  .drill-card:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.14); }
+  .drill-card .icon { font-size: 44px; line-height: 1.1; }
+  .drill-card .dname { font-size: 22px; font-weight: 900; margin: 2px 0; }
+  .drill-card .ddesc { font-size: 15px; font-weight: 600; color: #166534; }
+  .drill-card .dmeta { margin-top: 8px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stars { color: #eab308; letter-spacing: 2px; font-size: 19px; }
+  .stars .off { color: #d1d5db; }
+  .card { background: rgba(255,255,255,.96); border-radius: 28px; padding: 22px 20px; box-shadow: 0 8px 0 rgba(0,0,0,.15); }
+  .drill-hero { text-align: center; }
+  .drill-hero .icon { font-size: clamp(72px, 18vw, 110px); line-height: 1.15; }
+  .drill-hero h2 { font-size: clamp(30px, 8vw, 46px); margin: 4px 0; }
+  .instruction { font-size: clamp(18px, 4.5vw, 23px); font-weight: 700; line-height: 1.45; }
+  .tip { background: #fef9c3; border: 3px dashed #eab308; border-radius: 18px; padding: 12px 16px; font-size: 17px; font-weight: 700; color: #713f12; margin: 14px 0; }
+  .target-line { font-size: 19px; font-weight: 900; color: #166534; }
+  .choice-label { font-size: 18px; font-weight: 900; margin: 20px 0 8px; text-align: center; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    border: 4px solid #bbf7d0; background: #f0fdf4; color: #14532d; border-radius: 22px;
+    padding: 16px 10px; font-size: clamp(19px, 5vw, 25px); font-weight: 900; min-height: 76px; width: 100%;
+  }
+  .choice small { display: block; font-size: 14px; font-weight: 700; color: #15803d; margin-top: 3px; }
+  .choice.sel { border-color: #16a34a; background: #dcfce7; box-shadow: 0 0 0 3px #86efac inset; }
+  .big-btn {
+    display: block; width: 100%; border: none; border-radius: 999px; padding: 20px 18px; margin-top: 20px;
+    background: linear-gradient(160deg, #22c55e, #15803d); color: #fff; font-size: clamp(24px, 6vw, 32px);
+    font-weight: 900; box-shadow: 0 8px 0 #14532d; min-height: 76px;
+  }
+  .big-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #14532d; }
+  .big-btn.blue { background: linear-gradient(160deg, #3b82f6, #1d4ed8); box-shadow: 0 8px 0 #1e3a8a; }
+  .big-btn.orange { background: linear-gradient(160deg, #fb923c, #ea580c); box-shadow: 0 8px 0 #7c2d12; }
+  .privacy { text-align: center; font-size: 15px; font-weight: 700; color: #166534; margin-top: 14px; }
+  .round-head { text-align: center; }
+  .round-head h2 { font-size: clamp(26px, 7vw, 40px); margin: 2px 0; }
+  .timer-num { font-size: clamp(44px, 12vw, 72px); font-weight: 900; line-height: 1.05; }
+  .timer-bar-outer { height: 20px; background: rgba(255,255,255,.75); border-radius: 999px; overflow: hidden; border: 3px solid #fff; margin: 6px 0 12px; }
+  .timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #84cc16); border-radius: 999px; transition: width .12s linear; }
+  .video-box {
+    position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 4 / 3;
+    background: #052e16; border-radius: 26px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 8px 0 rgba(0,0,0,.18);
+  }
+  .video-box video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+  .zone {
+    position: absolute; left: 22%; right: 22%; top: 18%; bottom: 8%;
+    border: 5px dashed #facc15; border-radius: 24px; pointer-events: none;
+    transition: background .15s, border-color .15s;
+  }
+  .zone.flash { background: rgba(74,222,128,.45); border-color: #4ade80; }
+  .zone-label {
+    position: absolute; left: 50%; top: 10px; transform: translateX(-50%); white-space: nowrap;
+    background: rgba(0,0,0,.55); color: #fff; font-weight: 900; font-size: 15px; padding: 6px 14px; border-radius: 999px; pointer-events: none;
+  }
+  .motion-outer { height: 14px; background: rgba(255,255,255,.8); border-radius: 999px; overflow: hidden; margin: 10px auto 0; max-width: 640px; border: 2px solid #fff; }
+  .motion-bar { height: 100%; width: 0%; background: #f59e0b; }
+  .cam-msg {
+    max-width: 640px; margin: 12px auto 0; background: #fef9c3; border: 3px solid #eab308; color: #713f12;
+    border-radius: 18px; padding: 12px 16px; font-size: 17px; font-weight: 800; text-align: center; display: none;
+  }
+  .counter {
+    display: block; width: 100%; max-width: 640px; margin: 16px auto 0; border: 5px solid #fff; border-radius: 28px;
+    background: rgba(255,255,255,.96); color: #14532d; padding: 10px; box-shadow: 0 8px 0 rgba(0,0,0,.16);
+  }
+  .counter:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(0,0,0,.16); }
+  .counter .num { font-size: clamp(72px, 20vw, 120px); font-weight: 900; line-height: 1; }
+  .counter .lab { font-size: 17px; font-weight: 900; color: #15803d; text-transform: uppercase; letter-spacing: 1px; }
+  .counter.pop .num { animation: pop .25s ease; }
+  @keyframes pop { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .tap-btn {
+    display: none; width: 100%; max-width: 640px; margin: 16px auto 0; border: none; border-radius: 28px;
+    padding: 34px 18px; background: linear-gradient(160deg, #fb923c, #ea580c); color: #fff;
+    font-size: clamp(34px, 9vw, 48px); font-weight: 900; box-shadow: 0 9px 0 #7c2d12; min-height: 120px;
+  }
+  .tap-btn:active { transform: translateY(6px); box-shadow: 0 3px 0 #7c2d12; }
+  .round-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; max-width: 640px; margin: 16px auto 0; }
+  .ctl {
+    border: 4px solid #fff; border-radius: 20px; padding: 16px 6px; font-size: clamp(19px, 5vw, 26px);
+    font-weight: 900; background: #fff; color: #14532d; box-shadow: 0 5px 0 rgba(0,0,0,.15); min-height: 68px; width: 100%;
+  }
+  .ctl:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .ctl.warn { color: #b91c1c; }
+  .sens-row { max-width: 640px; margin: 16px auto 0; background: rgba(255,255,255,.92); border-radius: 20px; padding: 14px 18px; }
+  .sens-row label { font-size: 16px; font-weight: 900; display: block; margin-bottom: 8px; }
+  .sens-row input[type="range"] { width: 100%; height: 40px; accent-color: #16a34a; }
+  .sens-ends { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; color: #15803d; }
+  .countdown-overlay {
+    position: fixed; inset: 0; background: rgba(5,46,22,.82); z-index: 50; display: none;
+    align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center; padding: 20px;
+  }
+  .countdown-overlay.show { display: flex; }
+  .countdown-num { font-size: clamp(120px, 38vw, 240px); font-weight: 900; line-height: 1; animation: pop .4s ease; }
+  .countdown-sub { font-size: clamp(20px, 5vw, 30px); font-weight: 800; }
+  .finish-stars { text-align: center; font-size: clamp(64px, 18vw, 110px); letter-spacing: 8px; line-height: 1.15; }
+  .finish-stars .off { color: rgba(255,255,255,.55); }
+  .finish-stars .on { color: #facc15; text-shadow: 0 4px 0 rgba(0,0,0,.2); }
+  .finish-title { text-align: center; font-size: clamp(32px, 8vw, 50px); font-weight: 900; margin: 6px 0; }
+  .finish-sub { text-align: center; font-size: 20px; font-weight: 800; color: #166534; margin: 0 0 16px; }
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(5,46,22,.7); z-index: 60; display: none;
+    align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .modal-back.show { display: flex; }
+  .modal { background: #fff; border-radius: 26px; padding: 24px 20px; width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; }
+  .modal h2 { margin: 0 0 6px; font-size: 28px; }
+  .modal p { font-size: 16px; font-weight: 600; color: #166534; line-height: 1.45; }
+  .modal label { font-size: 16px; font-weight: 900; display: block; margin: 16px 0 6px; }
+  .modal input[type="text"], .modal input[type="number"] {
+    width: 100%; font-size: 22px; font-weight: 700; padding: 14px; border: 3px solid #bbf7d0;
+    border-radius: 16px; font-family: inherit; color: #14532d;
+  }
+  .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .modal .row button { flex: 1; min-width: 130px; }
+  .reset-btn {
+    width: 100%; margin-top: 10px; border: 3px solid #fecaca; background: #fef2f2; color: #b91c1c;
+    border-radius: 16px; padding: 14px; font-size: 17px; font-weight: 900; min-height: 56px;
+  }
+  .gate-q { font-size: 34px; font-weight: 900; text-align: center; margin: 14px 0; }
+  .err { color: #b91c1c; font-weight: 800; min-height: 22px; text-align: center; }
+  .footer-note { text-align: center; font-size: 14px; font-weight: 700; color: #166534; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PROFILE PICKER -->
+  <section id="screen-profiles" class="screen active">
+    <div class="ball-hero" aria-hidden="true">⚽</div>
+    <h1 class="logo">Simply Kick</h1>
+    <p class="tagline">Soccer drills, stars, and super kicks!</p>
+    <div class="who">Who is playing?</div>
+    <div class="profiles" id="profile-list"></div>
+    <p class="footer-note">Tap your name to start. Your stars are saved on this device.</p>
+    <div style="text-align:center; margin-top:18px;">
+      <button class="pill-btn parent-btn" id="btn-parent" type="button">👨‍👩‍👧 Parent corner</button>
+      <button class="pill-btn parent-btn" id="btn-mute-profiles" type="button">🔊 Sound on</button>
+    </div>
+  </section>
+
+  <!-- HOME / DRILLS -->
+  <section id="screen-home" class="screen">
+    <div class="topbar">
+      <button class="pill-btn" id="btn-switch" type="button">⬅ Switch player</button>
+      <div class="spacer"></div>
+      <button class="pill-btn" id="btn-mute-home" type="button">🔊 Sound on</button>
+    </div>
+    <div class="hello" id="home-hello">Hi!</div>
+    <p class="subhello" id="home-sub"></p>
+    <div class="stat-row">
+      <div class="stat"><div class="big" id="stat-stars">⭐ 0</div><div class="lab">Total stars</div></div>
+      <div class="stat"><div class="big" id="stat-streak">🔥 0</div><div class="lab">Day streak</div></div>
+      <div class="stat"><div class="big" id="stat-rounds">0</div><div class="lab">Rounds played</div></div>
+      <div class="stat"><div class="big" id="stat-level">1</div><div class="lab">Level</div></div>
+    </div>
+    <button class="upnext" id="upnext-card" type="button"></button>
+    <div id="drill-sections"></div>
+    <p class="footer-note">Every level is open. Pick any drill you like!</p>
+  </section>
+
+  <!-- DRILL DETAIL -->
+  <section id="screen-drill" class="screen">
+    <div class="topbar">
+      <button class="pill-btn" id="btn-drill-back" type="button">⬅ All drills</button>
+      <div class="spacer"></div>
+      <button class="pill-btn" id="btn-mute-drill" type="button">🔊 Sound on</button>
+    </div>
+    <div class="card">
+      <div class="drill-hero">
+        <div class="icon" id="drill-icon">⚽</div>
+        <h2 id="drill-name">Drill</h2>
+        <div class="stars" id="drill-stars"></div>
+      </div>
+      <p class="instruction" id="drill-instruction"></p>
+      <div class="tip" id="drill-tip"></div>
+      <p class="target-line" id="drill-target"></p>
+
+      <div class="choice-label">⏱️ How long?</div>
+      <div class="choices">
+        <button class="choice" id="dur-30" type="button">30 seconds<small id="dur-30-sub"></small></button>
+        <button class="choice sel" id="dur-60" type="button">60 seconds<small id="dur-60-sub"></small></button>
+      </div>
+
+      <div class="choice-label">📷 How do we count?</div>
+      <div class="choices">
+        <button class="choice sel" id="mode-camera" type="button">📷 Camera<small>Move in the box, we count!</small></button>
+        <button class="choice" id="mode-tap" type="button">👆 Tap<small>Tap the big button each rep</small></button>
+      </div>
+
+      <button class="big-btn" id="btn-start" type="button">▶️ Start!</button>
+      <p class="privacy">🔒 Camera video stays on this device. Nothing is saved or uploaded, ever.</p>
+    </div>
+  </section>
+
+  <!-- ROUND -->
+  <section id="screen-round" class="screen">
+    <div class="round-head">
+      <h2 id="round-name">Drill</h2>
+      <div class="timer-num" id="round-timer">60</div>
+      <div style="font-weight:900; font-size:17px;" id="round-target"></div>
+    </div>
+    <div class="timer-bar-outer"><div class="timer-bar" id="timer-bar"></div></div>
+
+    <div class="video-box" id="video-box">
+      <video id="cam-video" autoplay playsinline muted></video>
+      <div class="zone" id="cam-zone"></div>
+      <div class="zone-label">⭐ Move in the box! ⭐</div>
+    </div>
+    <div class="motion-outer" id="motion-outer"><div class="motion-bar" id="motion-bar"></div></div>
+    <div class="cam-msg" id="cam-msg"></div>
+
+    <button class="counter" id="btn-counter" type="button" aria-label="Rep counter, tap to add one">
+      <div class="num" id="rep-num">0</div>
+      <div class="lab">Reps — tap here to add 1</div>
+    </button>
+
+    <button class="tap-btn" id="btn-tap" type="button">👆 TAP!</button>
+
+    <div class="round-controls">
+      <button class="ctl" id="btn-minus" type="button">−1</button>
+      <button class="ctl" id="btn-plus" type="button">+1</button>
+      <button class="ctl" id="btn-pause" type="button">⏸️ Pause</button>
+    </div>
+    <div class="round-controls" style="grid-template-columns:1fr 1fr;">
+      <button class="ctl warn" id="btn-quit" type="button">✖ Quit</button>
+      <button class="ctl" id="btn-finish-early" type="button">🏁 Finish</button>
+    </div>
+
+    <div class="sens-row" id="sens-row">
+      <label for="sens-slider">📷 Camera sensitivity</label>
+      <input type="range" id="sens-slider" min="1" max="10" step="1" value="7">
+      <div class="sens-ends"><span>Less sensitive</span><span>More sensitive</span></div>
+    </div>
+    <p class="privacy">🔒 No video is saved or uploaded. The camera only counts movement in the box.</p>
+  </section>
+
+  <!-- FINISH -->
+  <section id="screen-finish" class="screen">
+    <div class="ball-hero" aria-hidden="true">🏆</div>
+    <div class="finish-stars" id="finish-stars"></div>
+    <div class="finish-title" id="finish-title">Great job!</div>
+    <p class="finish-sub" id="finish-sub"></p>
+    <div class="stat-row">
+      <div class="stat"><div class="big" id="fin-reps">0</div><div class="lab">Reps</div></div>
+      <div class="stat"><div class="big" id="fin-score">0</div><div class="lab">Score</div></div>
+      <div class="stat"><div class="big" id="fin-streak">🔥 0</div><div class="lab">Day streak</div></div>
+      <div class="stat"><div class="big" id="fin-total">⭐ 0</div><div class="lab">Total stars</div></div>
+    </div>
+    <button class="big-btn" id="btn-again" type="button">🔁 Play again</button>
+    <button class="big-btn blue" id="btn-next-drill" type="button">➡️ Up next drill</button>
+    <button class="big-btn orange" id="btn-home" type="button">🏠 All drills</button>
+  </section>
+
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-overlay" id="countdown">
+  <div class="countdown-sub" id="countdown-drill">Get ready…</div>
+  <div class="countdown-num" id="countdown-num">3</div>
+  <div class="countdown-sub">Get in position!</div>
+</div>
+
+<!-- PARENT CORNER -->
+<div class="modal-back" id="parent-modal">
+  <div class="modal">
+    <h2>👨‍👩‍👧 Parent corner</h2>
+    <div id="parent-gate">
+      <p>Quick grown-up check. What is:</p>
+      <div class="gate-q" id="gate-q">3 + 4 = ?</div>
+      <input type="number" id="gate-input" inputmode="numeric" placeholder="Answer">
+      <div class="err" id="gate-err"></div>
+      <div class="row">
+        <button class="pill-btn" id="btn-gate-cancel" type="button">Cancel</button>
+        <button class="pill-btn" id="btn-gate-ok" type="button">Open</button>
+      </div>
+    </div>
+    <div id="parent-panel" style="display:none;">
+      <p>Rename the players or reset one player's stars and history. Progress is stored only on this device.</p>
+      <label for="rename-0" id="rename-lab-0">Player 1 name</label>
+      <input type="text" id="rename-0" maxlength="16" autocomplete="off">
+      <label for="rename-1" id="rename-lab-1">Player 2 name</label>
+      <input type="text" id="rename-1" maxlength="16" autocomplete="off">
+      <div class="row">
+        <button class="pill-btn" id="btn-parent-close" type="button">Close</button>
+        <button class="pill-btn" id="btn-parent-save" type="button">💾 Save names</button>
+      </div>
+      <button class="reset-btn" id="btn-reset-0" type="button">Reset player 1 progress</button>
+      <button class="reset-btn" id="btn-reset-1" type="button">Reset player 2 progress</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Data ---------- */
+var LEVELS = ["Learning", "Practicing", "Developing", "Refining", "Mastering"];
+var LEVEL_ICONS = ["🌱", "🌿", "🌳", "⭐", "🏆"];
+
+/* target = reps to aim for in 60 seconds (30s target is half).
+   Targets grow as levels go up, so harder levels ask for more reps. */
+var DRILLS = [
+  /* Level 1 - Learning */
+  { id:"toe-taps", level:1, icon:"👟", name:"Toe Taps", target:30,
+    instruction:"Put the ball in front of you. Tap the top of the ball gently, one foot, then the other. Tap, tap, tap!",
+    tip:"💡 Tip: Stay light on your toes like you are dancing. Small taps count!" },
+  { id:"foundation", level:1, icon:"↔️", name:"Foundation Taps", target:30,
+    instruction:"Pass the ball from the inside of one foot to the inside of the other foot, back and forth, without it rolling away.",
+    tip:"💡 Tip: Keep your feet close together and use soft little touches." },
+  { id:"sole-rolls", level:1, icon:"🦶", name:"Sole Rolls", target:24,
+    instruction:"Put the bottom of your foot on top of the ball and roll it slowly side to side. Then switch feet.",
+    tip:"💡 Tip: Roll it like you are squishing a bug very, very gently." },
+  { id:"little-kicks", level:1, icon:"⚽", name:"Little Kicks in Place", target:30,
+    instruction:"Kick the ball softly with the inside of your foot, stop it with the other foot, then kick it back. Keep it close!",
+    tip:"💡 Tip: Tiny kicks are perfect. If the ball runs away, go get it and keep going." },
+
+  /* Level 2 - Practicing */
+  { id:"drag-backs", level:2, icon:"↩️", name:"Drag Backs", target:36,
+    instruction:"Roll the ball back toward you with the bottom of your foot, then push it forward with the same foot. Switch feet each time.",
+    tip:"💡 Tip: Drag it back like a cat pulling a toy, then push!" },
+  { id:"side-rolls", level:2, icon:"🌀", name:"Side-to-Side Rolls", target:36,
+    instruction:"Roll the ball across your body with the bottom of one foot, catch it with the other foot, and roll it back.",
+    tip:"💡 Tip: Bend your knees a little and keep your eyes up when you can." },
+  { id:"cone-dribble", level:2, icon:"🚧", name:"Cone Dribble in Place", target:32,
+    instruction:"Put two shoes or cones on the floor. Dribble the ball around them in a figure-8 using tiny touches.",
+    tip:"💡 Tip: Little touches keep the ball close. Slow and neat beats fast and messy!" },
+  { id:"wall-passes", level:2, icon:"🧱", name:"Wall Passes", target:28,
+    instruction:"Kick the ball against a wall (or to a partner), stop it when it comes back, and pass it again.",
+    tip:"💡 Tip: Lock your ankle and use the inside of your foot, like a hockey stick." },
+
+  /* Level 3 - Developing */
+  { id:"step-overs", level:3, icon:"🔄", name:"Step Overs", target:40,
+    instruction:"Circle one foot around the front of the ball without touching it, then take the ball away with the other foot. Switch sides.",
+    tip:"💡 Tip: Make a big circle with your foot, like drawing around the ball." },
+  { id:"inside-outside", level:3, icon:"👣", name:"Inside-Outside Taps", target:44,
+    instruction:"Touch the ball with the inside of your foot, then the outside of the same foot. Repeat, then switch feet.",
+    tip:"💡 Tip: Say it in your head: in, out, in, out. Find your rhythm!" },
+  { id:"juggle-catch", level:3, icon:"🤲", name:"Juggling Touches", target:30,
+    instruction:"Drop the ball, kick it up gently with the top of your foot, and catch it. Then drop and kick again. Switch feet sometimes.",
+    tip:"💡 Tip: Kick with your shoelaces and keep the ball low, below your knees." },
+  { id:"l-turn", level:3, icon:"📐", name:"L-Turn", target:36,
+    instruction:"Drag the ball back with the bottom of your foot, then push it sideways behind your standing leg with the inside of the same foot.",
+    tip:"💡 Tip: Drag, then push. The ball draws the letter L!" },
+
+  /* Level 4 - Refining */
+  { id:"cruyff", level:4, icon:"🎩", name:"Cruyff Turn Practice", target:36,
+    instruction:"Pretend to kick the ball, then drag it behind your standing leg with the inside of your foot and turn to chase it.",
+    tip:"💡 Tip: The fake kick fools defenders. Sell the pretend kick first!" },
+  { id:"scissors", level:4, icon:"✂️", name:"Scissors", target:40,
+    instruction:"Step over the ball with one foot, then quickly take it the other way with the outside of your other foot.",
+    tip:"💡 Tip: Dip your shoulder toward the step-over to make the fake look real." },
+  { id:"v-pulls", level:4, icon:"✅", name:"V Pulls", target:44,
+    instruction:"Drag the ball back with the bottom of your foot, then push it forward at an angle with the inside of the same foot. Make a V shape!",
+    tip:"💡 Tip: Back, then push. Keep your standing foot next to the ball." },
+  { id:"fast-feet", level:4, icon:"⚡", name:"Fast Feet Taps", target:56,
+    instruction:"Toe taps as fast as you can! Alternate feet on top of the ball and keep it from rolling away.",
+    tip:"💡 Tip: Pump your arms like a runner to help your feet go faster." },
+
+  /* Level 5 - Mastering */
+  { id:"juggle-challenge", level:5, icon:"🎪", name:"Juggling Challenge", target:40,
+    instruction:"Juggle the ball with your feet without catching it. If it drops, pick it up fast and keep counting every touch.",
+    tip:"💡 Tip: Small, soft touches. Point your toes up and use your shoelaces." },
+  { id:"figure-eight", level:5, icon:"♾️", name:"Speed Figure-8", target:40,
+    instruction:"Dribble a fast figure-8 around two shoes or cones, using both feet and tiny touches. How many laps can you do?",
+    tip:"💡 Tip: Use the outside of your foot on the turns to keep your speed." },
+  { id:"rainbow", level:5, icon:"🌈", name:"Rainbow Flick Practice", target:24,
+    instruction:"Roll the ball up the back of one leg with the other foot and flick it over your head. Catch it or let it bounce, then go again.",
+    tip:"💡 Tip: Practice slowly first. It is okay if it takes lots of tries, champions keep trying!" },
+  { id:"sole-juggle", level:5, icon:"🦶", name:"Sole Juggle Bounces", target:44,
+    instruction:"Bounce the ball and tap it back down gently with the bottom of your foot, alternating feet. Keep it bouncing in one spot.",
+    tip:"💡 Tip: Soft taps, like patting the ball. Keep your balance on one leg." }
+];
+
+/* ---------- State ---------- */
+var STORAGE_KEY = "simplykick_v1";
+var PROFILE_KEYS = ["linden", "jaelin"];
+
+function defaultProfile(name, age, label, face) {
+  return { name: name, age: age, label: label, face: face, best: {}, history: 0,
+           totalReps: 0, lastPlayed: null, lastDay: null, streak: 0 };
+}
+function defaultState() {
+  return {
+    muted: false,
+    profiles: {
+      linden: defaultProfile("Linden", 9, "Intermediate", "🦁"),
+      jaelin: defaultProfile("Jaelin", 6, "Beginner", "🐰")
+    }
+  };
+}
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    var parsed = JSON.parse(raw);
+    var base = defaultState();
+    if (parsed && parsed.profiles) {
+      PROFILE_KEYS.forEach(function (k) {
+        if (parsed.profiles[k]) {
+          var p = base.profiles[k], s = parsed.profiles[k];
+          p.name = (typeof s.name === "string" && s.name.trim()) ? s.name : p.name;
+          p.best = (s.best && typeof s.best === "object") ? s.best : {};
+          p.history = s.history || 0;
+          p.totalReps = s.totalReps || 0;
+          p.lastPlayed = s.lastPlayed || null;
+          p.lastDay = s.lastDay || null;
+          p.streak = s.streak || 0;
+        }
+      });
+      base.muted = !!parsed.muted;
+    }
+    return base;
+  } catch (e) { return defaultState(); }
+}
+var state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- Helpers ---------- */
+function $(id) { return document.getElementById(id); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function showScreen(id) {
+  var screens = document.querySelectorAll(".screen");
+  for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function totalStars(p) {
+  var t = 0;
+  DRILLS.forEach(function (d) { t += (p.best[d.id] || 0); });
+  return t;
+}
+function upNextDrill(p) {
+  for (var i = 0; i < DRILLS.length; i++) {
+    if ((p.best[DRILLS[i].id] || 0) < 3) return DRILLS[i];
+  }
+  return DRILLS[DRILLS.length - 1];
+}
+function currentLevel(p) { return upNextDrill(p).level; }
+function targetFor(drill, seconds) {
+  return seconds === 30 ? Math.ceil(drill.target / 2) : drill.target;
+}
+function starsHtml(n) {
+  var out = "";
+  for (var i = 1; i <= 3; i++) out += (i <= n) ? "★" : '<span class="off">★</span>';
+  return out;
+}
+function dayString(d) {
+  var m = String(d.getMonth() + 1), day = String(d.getDate());
+  if (m.length < 2) m = "0" + m;
+  if (day.length < 2) day = "0" + day;
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+/* ---------- Sound + voice ---------- */
+var audioCtx = null;
+function beep(freq, durMs, delayMs) {
+  if (state.muted) return;
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + (delayMs || 0) / 1000;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + durMs / 1000);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + durMs / 1000 + 0.05);
+  } catch (e) {}
+}
+function speak(text) {
+  if (state.muted) return;
+  try {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.0; u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function updateMuteButtons() {
+  var label = state.muted ? "🔇 Sound off" : "🔊 Sound on";
+  ["btn-mute-profiles", "btn-mute-home", "btn-mute-drill"].forEach(function (id) {
+    var el = $(id); if (el) el.textContent = label;
+  });
+}
+function toggleMute() {
+  state.muted = !state.muted;
+  saveState();
+  updateMuteButtons();
+  if (state.muted) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  else beep(880, 150, 0);
+}
+
+/* ---------- App flow state ---------- */
+var currentKey = null;      /* profile key */
+var currentDrill = null;
+var chosenSeconds = 60;
+var chosenMode = "camera";  /* camera | tap */
+
+function profile() { return state.profiles[currentKey]; }
+
+/* ---------- Profile picker ---------- */
+function renderProfiles() {
+  var list = $("profile-list");
+  list.innerHTML = "";
+  PROFILE_KEYS.forEach(function (key, idx) {
+    var p = state.profiles[key];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "profile-card p" + idx;
+    btn.innerHTML =
+      '<div class="profile-face">' + p.face + "</div>" +
+      '<div class="profile-name">' + escapeHtml(p.name) + "</div>" +
+      '<div class="profile-sub">Age ' + p.age + " • " + escapeHtml(p.label) + "</div>" +
+      '<div class="profile-stats">⭐ ' + totalStars(p) + " stars • Level " + currentLevel(p) +
+      " " + LEVELS[currentLevel(p) - 1] + "</div>";
+    btn.addEventListener("click", function () {
+      currentKey = key;
+      beep(660, 120, 0);
+      renderHome();
+      showScreen("screen-home");
+    });
+    list.appendChild(btn);
+  });
+  updateMuteButtons();
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  var p = profile();
+  $("home-hello").textContent = "Hi, " + p.name + "! " + p.face;
+  $("home-sub").textContent = "Level " + currentLevel(p) + " • " + LEVELS[currentLevel(p) - 1] +
+    " — pick a drill and earn stars!";
+  $("stat-stars").textContent = "⭐ " + totalStars(p) + "/" + (DRILLS.length * 3);
+  $("stat-streak").textContent = "🔥 " + p.streak;
+  $("stat-rounds").textContent = String(p.history);
+  $("stat-level").textContent = String(currentLevel(p));
+
+  var next = upNextDrill(p);
+  var allDone = totalStars(p) >= DRILLS.length * 3;
+  $("upnext-card").innerHTML =
+    '<div class="kicker">' + (allDone ? "🏆 You finished everything! Play again" : "⭐ Up next for you") + "</div>" +
+    '<div class="title">' + next.icon + " " + escapeHtml(next.name) + "</div>" +
+    '<div class="desc">Level ' + next.level + " " + LEVELS[next.level - 1] +
+    " • Goal: " + next.target + " reps in 60 seconds. Tap to play!</div>";
+  $("upnext-card").onclick = function () { openDrill(next); };
+
+  var host = $("drill-sections");
+  host.innerHTML = "";
+  for (var lv = 1; lv <= 5; lv++) {
+    var drills = DRILLS.filter(function (d) { return d.level === lv; });
+    var lvStars = 0;
+    drills.forEach(function (d) { lvStars += (p.best[d.id] || 0); });
+    var head = document.createElement("div");
+    head.className = "level-head";
+    head.innerHTML = '<span class="lv">Level ' + lv + "</span>" +
+      '<span class="lvname">' + LEVEL_ICONS[lv - 1] + " " + LEVELS[lv - 1] + "</span>" +
+      '<span class="lvstars">⭐ ' + lvStars + "/" + (drills.length * 3) + "</span>";
+    host.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "drill-grid";
+    drills.forEach(function (d) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "drill-card";
+      card.innerHTML =
+        '<div class="icon">' + d.icon + "</div>" +
+        '<div class="dname">' + escapeHtml(d.name) + "</div>" +
+        '<div class="ddesc">' + escapeHtml(d.instruction) + "</div>" +
+        '<div class="dmeta"><span>🎯 ' + d.target + ' reps / 60s</span>' +
+        '<span class="stars">' + starsHtml(p.best[d.id] || 0) + "</span></div>";
+      card.addEventListener("click", (function (drill) {
+        return function () { openDrill(drill); };
+      })(d));
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  }
+  updateMuteButtons();
+}
+
+/* ---------- Drill detail ---------- */
+function openDrill(drill) {
+  currentDrill = drill;
+  var p = profile();
+  $("drill-icon").textContent = drill.icon;
+  $("drill-name").textContent = drill.name;
+  $("drill-stars").innerHTML = starsHtml(p.best[drill.id] || 0);
+  $("drill-instruction").textContent = drill.instruction;
+  $("drill-tip").textContent = drill.tip;
+  $("drill-target").textContent = "🎯 Level " + drill.level + " " + LEVELS[drill.level - 1] +
+    " goal: " + targetFor(drill, 30) + " reps in 30 seconds, or " +
+    targetFor(drill, 60) + " reps in 60 seconds for 3 stars!";
+  $("dur-30-sub").textContent = "Goal: " + targetFor(drill, 30) + " reps";
+  $("dur-60-sub").textContent = "Goal: " + targetFor(drill, 60) + " reps";
+  updateChoiceButtons();
+  updateMuteButtons();
+  showScreen("screen-drill");
+}
+function updateChoiceButtons() {
+  $("dur-30").classList.toggle("sel", chosenSeconds === 30);
+  $("dur-60").classList.toggle("sel", chosenSeconds === 60);
+  $("mode-camera").classList.toggle("sel", chosenMode === "camera");
+  $("mode-tap").classList.toggle("sel", chosenMode === "tap");
+}
+
+/* ---------- Round ---------- */
+var round = null; /* { reps, secondsLeft, totalSeconds, target, timerId, paused, mode, stream, rafId, lastCountAt, prevFrame } */
+
+function setReps(n) {
+  if (!round) return;
+  round.reps = Math.max(0, n);
+  $("rep-num").textContent = String(round.reps);
+  var c = $("btn-counter");
+  c.classList.remove("pop");
+  void c.offsetWidth;
+  c.classList.add("pop");
+}
+function addRep() {
+  if (!round || round.paused || !round.running) return;
+  setReps(round.reps + 1);
+  beep(990, 70, 0);
+  if (round.reps === round.target) { beep(1320, 200, 0); speak("Goal reached! Keep going!"); }
+}
+
+function stopCamera() {
+  if (!round) return;
+  if (round.rafId) { cancelAnimationFrame(round.rafId); round.rafId = null; }
+  if (round.stream) {
+    round.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    round.stream = null;
+  }
+  var v = $("cam-video");
+  try { v.pause(); } catch (e) {}
+  v.srcObject = null;
+}
+function endRoundCleanup() {
+  if (!round) return;
+  if (round.timerId) { clearInterval(round.timerId); round.timerId = null; }
+  if (round.countdownId) { clearInterval(round.countdownId); round.countdownId = null; }
+  stopCamera();
+  $("countdown").classList.remove("show");
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+function useTapMode(message) {
+  if (!round) return;
+  round.mode = "tap";
+  stopCamera();
+  $("video-box").style.display = "none";
+  $("motion-outer").style.display = "none";
+  $("sens-row").style.display = "none";
+  $("btn-tap").style.display = "block";
+  if (message) {
+    var m = $("cam-msg");
+    m.textContent = message;
+    m.style.display = "block";
+  }
+}
+
+function startCamera() {
+  var video = $("cam-video");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    useTapMode("📷 No camera found on this device — no problem! Use the big TAP button for every rep. You can still earn 3 stars!");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+    audio: false
+  }).then(function (stream) {
+    if (!round) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    round.stream = stream;
+    video.srcObject = stream;
+    var playPromise = video.play();
+    if (playPromise && playPromise.catch) playPromise.catch(function () {});
+    startMotionWatch();
+  }).catch(function () {
+    useTapMode("📷 Camera is off or not allowed — no problem! Use the big TAP button for every rep. You can still earn 3 stars!");
+  });
+}
+
+/* Frame-difference motion counting inside the on-screen target zone. */
+var motionCanvas = document.createElement("canvas");
+motionCanvas.width = 160; motionCanvas.height = 120;
+var motionCtx = motionCanvas.getContext("2d", { willReadFrequently: true });
+
+function startMotionWatch() {
+  var video = $("cam-video");
+  var zone = $("cam-zone");
+  var lastSample = 0;
+  function tick(now) {
+    if (!round || !round.stream) return;
+    round.rafId = requestAnimationFrame(tick);
+    if (now - lastSample < 90) return;
+    lastSample = now;
+    if (video.readyState < 2 || video.videoWidth === 0) return;
+    try {
+      motionCtx.drawImage(video, 0, 0, 160, 120);
+      var frame = motionCtx.getImageData(0, 0, 160, 120).data;
+      if (round.prevFrame) {
+        /* Zone matches the overlay: x 22%-78%, y 18%-92% of the frame. */
+        var x0 = 35, x1 = 125, y0 = 22, y1 = 110;
+        var sum = 0, count = 0;
+        for (var y = y0; y < y1; y += 3) {
+          for (var x = x0; x < x1; x += 3) {
+            var i = (y * 160 + x) * 4;
+            sum += Math.abs(frame[i] - round.prevFrame[i]) +
+                   Math.abs(frame[i + 1] - round.prevFrame[i + 1]) +
+                   Math.abs(frame[i + 2] - round.prevFrame[i + 2]);
+            count++;
+          }
+        }
+        var diff = count ? (sum / count / 3) : 0; /* average per-channel change */
+        $("motion-bar").style.width = Math.min(100, diff * 4) + "%";
+        var sensitivity = parseInt($("sens-slider").value, 10) || 7;
+        var threshold = 30 - sensitivity * 2.4; /* slider 1 -> 27.6, 7 -> 13.2, 10 -> 6 */
+        var cooldownMs = 750;
+        if (round.running && !round.paused && diff > threshold &&
+            now - round.lastCountAt > cooldownMs) {
+          round.lastCountAt = now;
+          addRep();
+          zone.classList.add("flash");
+          setTimeout(function () { zone.classList.remove("flash"); }, 220);
+        }
+      }
+      round.prevFrame = frame;
+    } catch (e) { /* keep the round going even if a frame fails */ }
+  }
+  round.rafId = requestAnimationFrame(tick);
+}
+
+function startRound() {
+  endRoundCleanup();
+  round = {
+    reps: 0,
+    totalSeconds: chosenSeconds,
+    secondsLeft: chosenSeconds,
+    target: targetFor(currentDrill, chosenSeconds),
+    mode: chosenMode,
+    paused: false,
+    running: false,
+    timerId: null,
+    countdownId: null,
+    stream: null,
+    rafId: null,
+    prevFrame: null,
+    lastCountAt: 0
+  };
+  $("round-name").textContent = currentDrill.icon + " " + currentDrill.name;
+  $("round-target").textContent = "🎯 Goal: " + round.target + " reps";
+  $("round-timer").textContent = String(chosenSeconds);
+  $("timer-bar").style.width = "100%";
+  $("rep-num").textContent = "0";
+  $("btn-pause").textContent = "⏸️ Pause";
+  $("cam-msg").style.display = "none";
+  $("motion-bar").style.width = "0%";
+
+  if (chosenMode === "camera") {
+    $("video-box").style.display = "block";
+    $("motion-outer").style.display = "block";
+    $("sens-row").style.display = "block";
+    $("btn-tap").style.display = "none";
+  } else {
+    useTapMode("");
+    $("cam-msg").style.display = "none";
+  }
+
+  showScreen("screen-round");
+  if (chosenMode === "camera") startCamera();
+
+  /* Countdown 3-2-1 with voice cues, then the timer starts. */
+  var n = 3;
+  $("countdown-drill").textContent = currentDrill.icon + " " + currentDrill.name + " — get ready!";
+  $("countdown-num").textContent = String(n);
+  $("countdown").classList.add("show");
+  speak(currentDrill.name + ". Get ready. 3");
+  beep(660, 180, 0);
+  round.countdownId = setInterval(function () {
+    n--;
+    if (n > 0) {
+      var el = $("countdown-num");
+      el.textContent = String(n);
+      el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+      speak(String(n));
+      beep(660, 180, 0);
+    } else {
+      clearInterval(round.countdownId);
+      round.countdownId = null;
+      $("countdown-num").textContent = "GO!";
+      speak("Go!");
+      beep(1100, 350, 0);
+      setTimeout(function () { $("countdown").classList.remove("show"); }, 550);
+      beginTimer();
+    }
+  }, 1000);
+}
+
+function beginTimer() {
+  if (!round) return;
+  round.running = true;
+  round.timerId = setInterval(function () {
+    if (!round || round.paused) return;
+    round.secondsLeft = Math.max(0, round.secondsLeft - 0.1);
+    $("round-timer").textContent = String(Math.ceil(round.secondsLeft));
+    $("timer-bar").style.width = (round.secondsLeft / round.totalSeconds * 100) + "%";
+    if (round.secondsLeft <= 5.05 && round.secondsLeft > 4.95) speak("5 seconds left!");
+    if (round.secondsLeft <= 0) finishRound();
+  }, 100);
+}
+
+function finishRound() {
+  if (!round) return;
+  var reps = round.reps, target = round.target;
+  endRoundCleanup();
+  round = null;
+
+  var stars = reps >= target ? 3 : (reps >= Math.ceil(target * 0.6) ? 2 : 1);
+  var score = reps * 10 + stars * 50;
+
+  var p = profile();
+  if (stars > (p.best[currentDrill.id] || 0)) p.best[currentDrill.id] = stars;
+  p.history += 1;
+  p.totalReps += reps;
+  var now = new Date();
+  p.lastPlayed = now.toISOString();
+  var today = dayString(now);
+  var yesterday = dayString(new Date(now.getTime() - 24 * 60 * 60 * 1000));
+  if (p.lastDay === today) { /* streak unchanged */ }
+  else if (p.lastDay === yesterday) { p.streak += 1; }
+  else { p.streak = 1; }
+  p.lastDay = today;
+  saveState();
+
+  var titles = ["", "Good try, " + p.name + "! 💪", "Great job, " + p.name + "! 🎉", "SUPERSTAR, " + p.name + "! 🌟"];
+  $("finish-title").textContent = titles[stars];
+  $("finish-sub").textContent = "You did " + reps + " reps. Goal was " + target + ". " +
+    (stars === 3 ? "You smashed the goal!" : stars === 2 ? "So close to 3 stars!" : "Keep practicing, you are getting better!");
+  var starOut = "";
+  for (var i = 1; i <= 3; i++) starOut += '<span class="' + (i <= stars ? "on" : "off") + '">★</span>';
+  $("finish-stars").innerHTML = starOut;
+  $("fin-reps").textContent = String(reps);
+  $("fin-score").textContent = String(score);
+  $("fin-streak").textContent = "🔥 " + p.streak;
+  $("fin-total").textContent = "⭐ " + totalStars(p) + "/" + (DRILLS.length * 3);
+
+  beep(784, 200, 0); beep(988, 200, 180); beep(1319, 420, 360);
+  speak(titles[stars].replace(/[^\x00-\x7F]/g, "") + " You earned " + stars + (stars === 1 ? " star." : " stars."));
+  showScreen("screen-finish");
+}
+
+function quitRound() {
+  endRoundCleanup();
+  round = null;
+  renderHome();
+  showScreen("screen-home");
+}
+
+/* ---------- Parent corner ---------- */
+var gateAnswer = 0;
+function openParent() {
+  var a = 3 + Math.floor(Math.random() * 7);
+  var b = 3 + Math.floor(Math.random() * 7);
+  gateAnswer = a + b;
+  $("gate-q").textContent = a + " + " + b + " = ?";
+  $("gate-input").value = "";
+  $("gate-err").textContent = "";
+  $("parent-gate").style.display = "block";
+  $("parent-panel").style.display = "none";
+  $("parent-modal").classList.add("show");
+}
+function showParentPanel() {
+  $("parent-gate").style.display = "none";
+  $("parent-panel").style.display = "block";
+  PROFILE_KEYS.forEach(function (key, idx) {
+    var p = state.profiles[key];
+    $("rename-lab-" + idx).textContent = "Player " + (idx + 1) + " name (age " + p.age + ", " + p.label + ")";
+    $("rename-" + idx).value = p.name;
+    $("btn-reset-" + idx).textContent = "🗑️ Reset " + p.name + "'s progress";
+  });
+}
+function closeParent() { $("parent-modal").classList.remove("show"); }
+
+/* ---------- Wire up ---------- */
+function init() {
+  renderProfiles();
+  showScreen("screen-profiles");
+
+  $("btn-parent").addEventListener("click", openParent);
+  $("btn-mute-profiles").addEventListener("click", toggleMute);
+  $("btn-mute-home").addEventListener("click", toggleMute);
+  $("btn-mute-drill").addEventListener("click", toggleMute);
+
+  $("btn-switch").addEventListener("click", function () {
+    renderProfiles();
+    showScreen("screen-profiles");
+  });
+  $("btn-drill-back").addEventListener("click", function () {
+    renderHome();
+    showScreen("screen-home");
+  });
+
+  $("dur-30").addEventListener("click", function () { chosenSeconds = 30; updateChoiceButtons(); beep(660, 80, 0); });
+  $("dur-60").addEventListener("click", function () { chosenSeconds = 60; updateChoiceButtons(); beep(660, 80, 0); });
+  $("mode-camera").addEventListener("click", function () { chosenMode = "camera"; updateChoiceButtons(); beep(660, 80, 0); });
+  $("mode-tap").addEventListener("click", function () { chosenMode = "tap"; updateChoiceButtons(); beep(660, 80, 0); });
+  $("btn-start").addEventListener("click", startRound);
+
+  $("btn-counter").addEventListener("click", addRep);
+  $("btn-tap").addEventListener("click", addRep);
+  $("btn-plus").addEventListener("click", addRep);
+  $("btn-minus").addEventListener("click", function () {
+    if (round) setReps(round.reps - 1);
+  });
+  $("btn-pause").addEventListener("click", function () {
+    if (!round) return;
+    round.paused = !round.paused;
+    $("btn-pause").textContent = round.paused ? "▶️ Go!" : "⏸️ Pause";
+    if (round.paused) speak("Paused");
+  });
+  $("btn-quit").addEventListener("click", quitRound);
+  $("btn-finish-early").addEventListener("click", function () {
+    if (round && round.running) finishRound();
+  });
+
+  $("btn-again").addEventListener("click", function () { openDrill(currentDrill); });
+  $("btn-next-drill").addEventListener("click", function () { openDrill(upNextDrill(profile())); });
+  $("btn-home").addEventListener("click", function () {
+    renderHome();
+    showScreen("screen-home");
+  });
+
+  $("btn-gate-cancel").addEventListener("click", closeParent);
+  $("btn-gate-ok").addEventListener("click", function () {
+    var val = parseInt($("gate-input").value, 10);
+    if (val === gateAnswer) showParentPanel();
+    else $("gate-err").textContent = "Not quite — try again.";
+  });
+  $("btn-parent-close").addEventListener("click", closeParent);
+  $("btn-parent-save").addEventListener("click", function () {
+    PROFILE_KEYS.forEach(function (key, idx) {
+      var name = $("rename-" + idx).value.trim();
+      if (name) state.profiles[key].name = name.slice(0, 16);
+    });
+    saveState();
+    renderProfiles();
+    showParentPanel();
+    beep(880, 150, 0);
+  });
+  PROFILE_KEYS.forEach(function (key, idx) {
+    $("btn-reset-" + idx).addEventListener("click", function () {
+      var p = state.profiles[key];
+      if (!window.confirm("Reset all of " + p.name + "'s stars, streak, and history? This cannot be undone.")) return;
+      var keep = { name: p.name, age: p.age, label: p.label, face: p.face };
+      state.profiles[key] = defaultProfile(keep.name, keep.age, keep.label, keep.face);
+      saveState();
+      renderProfiles();
+      showParentPanel();
+    });
+  });
+
+  /* Safety: stop the camera if the page is hidden or closed mid-round. */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && round) stopCamera();
+  });
+  window.addEventListener("pagehide", function () { endRoundCleanup(); });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

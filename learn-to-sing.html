@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn to Sing</title>
+<meta name="apple-mobile-web-app-title" content="Learn to Sing">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7c3aed">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%237c3aed'/%3E%3Ctext x='90' y='128' font-size='112' text-anchor='middle' fill='white'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#fdf4ff 0%,#e0f2fe 55%,#fef9c3 100%);color:#312e81;min-height:100vh;min-height:100dvh;touch-action:manipulation;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(34px,7vw,56px);margin:8px 0 4px;text-align:center}
+h2{font-size:clamp(28px,6vw,42px);margin:6px 0 12px;text-align:center}
+.sub{text-align:center;font-size:20px;margin:0 0 14px;color:#5b21b6}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 18px}
+.stat{background:#fff;border:3px solid #ddd6fe;border-radius:999px;padding:10px 18px;font-size:21px;font-weight:800;box-shadow:0 3px 0 #ddd6fe}
+.xpbar{height:22px;background:#fff;border:3px solid #c4b5fd;border-radius:999px;overflow:hidden;margin:0 auto 18px;max-width:560px}
+.xpfill{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);border-radius:999px;transition:width .6s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{border:0;border-radius:28px;padding:22px 10px 18px;min-height:168px;cursor:pointer;color:#fff;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;width:100%}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tile .big{font-size:72px;line-height:1}
+.tile .name{font-size:clamp(22px,4.6vw,30px);font-weight:900;line-height:1.15}
+.tile .small{font-size:18px;font-weight:700;opacity:.95}
+.tile.wide{grid-column:1/-1;min-height:140px}
+.t-pink{background:linear-gradient(145deg,#ec4899,#f43f5e)}
+.t-rainbow{background:linear-gradient(145deg,#f59e0b,#ec4899 55%,#8b5cf6)}
+.t-gold{background:linear-gradient(145deg,#f59e0b,#f97316)}
+.t-teal{background:linear-gradient(145deg,#06b6d4,#3b82f6)}
+.t-red{background:linear-gradient(145deg,#ef4444,#b91c1c)}
+.t-ice{background:linear-gradient(145deg,#38bdf8,#6366f1)}
+.t-ocean{background:linear-gradient(145deg,#0891b2,#2563eb)}
+.t-jungle{background:linear-gradient(145deg,#22c55e,#15803d)}
+.t-magic{background:linear-gradient(145deg,#a855f7,#ec4899)}
+.t-song{background:linear-gradient(145deg,#8b5cf6,#ec4899)}
+.tile img.thumb{width:100%;max-width:300px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#fff}
+.screen{display:none}
+.screen.on{display:block}
+.back{display:inline-block;border:0;background:#fff;color:#5b21b6;font-family:inherit;font-size:21px;font-weight:900;border-radius:999px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #c4b5fd;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:24px;padding:20px 16px;font-family:inherit;font-size:clamp(23px,5vw,30px);font-weight:900;color:#fff;background:linear-gradient(145deg,#22c55e,#16a34a);cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);margin:14px 0}
+.btn:active{transform:translateY(3px)}
+.btn.purple{background:linear-gradient(145deg,#8b5cf6,#6d28d9)}
+.btn.blue{background:linear-gradient(145deg,#0ea5e9,#2563eb)}
+.btn.orange{background:linear-gradient(145deg,#f59e0b,#ea580c)}
+.btn.grey{background:#94a3b8}
+.btn:disabled{opacity:.45}
+.card{background:rgba(255,255,255,.92);border:3px solid #ddd6fe;border-radius:28px;padding:20px;margin:16px 0;box-shadow:0 4px 0 #e9d5ff}
+.card p{font-size:21px;line-height:1.45}
+.center{text-align:center}
+.grown-link{display:block;margin:26px auto 0;border:0;background:transparent;color:#6d28d9;font-family:inherit;font-size:19px;font-weight:800;text-decoration:underline;cursor:pointer;padding:14px}
+label{display:block;font-size:19px;font-weight:800;margin:16px 0 6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;font-family:inherit;font-size:20px;padding:14px;border:3px solid #c4b5fd;border-radius:16px;background:#fff;color:#312e81}
+textarea{min-height:130px}
+input[type=file]{font-size:18px;width:100%;padding:10px 0}
+.note{font-size:17px;color:#5b21b6;line-height:1.45}
+.songrow{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #e9d5ff;border-radius:20px;padding:12px 14px;margin:10px 0}
+.songrow .grow{flex:1;font-size:20px;font-weight:800;word-break:break-word}
+.del{border:0;background:#fee2e2;color:#b91c1c;font-family:inherit;font-size:18px;font-weight:900;border-radius:14px;padding:12px 16px;cursor:pointer}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:22px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+audio{width:100%;height:56px;margin:10px 0}
+.lyrics{white-space:pre-wrap;font-size:clamp(24px,5.4vw,34px);line-height:1.55;font-weight:700;background:#fff;border:3px solid #fde68a;border-radius:24px;padding:20px;margin:16px 0;word-break:break-word}
+.meter{height:34px;background:#fff;border:3px solid #c4b5fd;border-radius:999px;overflow:hidden;margin:10px 0}
+.meterfill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ec4899);transition:width .12s}
+.balloon-wrap{text-align:center;padding:10px 0}
+.balloon{font-size:70px;display:inline-block;transition:transform 3.8s ease-in-out;line-height:1.2}
+.count{font-size:64px;font-weight:900;min-height:80px;text-align:center}
+.steps{display:flex;justify-content:center;gap:10px;font-size:36px;margin:8px 0}
+.sky{position:relative;height:min(56vh,480px);min-height:340px;background:linear-gradient(180deg,#1e1b4b,#4338ca 60%,#7dd3fc);border-radius:28px;overflow:hidden;margin:14px 0;border:4px solid #c4b5fd}
+.sky .moon{position:absolute;top:14px;right:18px;font-size:44px}
+.star-target,.star-me{position:absolute;left:50%;transform:translate(-50%,50%);font-size:64px;line-height:1;transition:bottom .15s linear}
+.star-target{filter:drop-shadow(0 0 14px gold)}
+.star-me{left:28%;font-size:56px}
+.holdbar{height:24px;background:#fff;border:3px solid #fbbf24;border-radius:999px;overflow:hidden;margin:10px 0}
+.holdfill{height:100%;width:0;background:#f59e0b}
+input[type=range]{width:100%;height:56px;accent-color:#8b5cf6}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140px);background:#312e81;color:#fff;font-size:24px;font-weight:900;border-radius:999px;padding:16px 28px;z-index:50;transition:transform .35s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:49;display:none;align-items:center;justify-content:center;font-size:clamp(60px,14vw,120px)}
+.burst.show{display:flex;animation:pop 1.4s ease forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.rec-dot{font-size:26px;font-weight:900;color:#dc2626;text-align:center;min-height:36px}
+@media (max-width:520px){.grid{gap:12px}.tile{min-height:150px;padding:16px 6px}.tile .big{font-size:58px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="screen-home" class="screen on">
+  <h1>🎵 Hi Jaelin! 🎵</h1>
+  <p class="sub">Pick one and sing!</p>
+  <div class="stats">
+    <div class="stat">⭐ <span id="stat-stars">0</span></div>
+    <div class="stat">🏆 Level <span id="stat-level">1</span></div>
+    <div class="stat">✨ <span id="stat-xp">0</span> XP</div>
+    <div class="stat">🔥 <span id="stat-streak">0</span> day streak</div>
+  </div>
+  <div class="xpbar"><div class="xpfill" id="xp-fill"></div></div>
+  <div class="grid">
+    <button class="tile t-pink wide" onclick="go('songs')"><span class="big">🎤</span><span class="name">Sing a Song</span></button>
+    <button class="tile t-rainbow" onclick="go('warmup')"><span class="big">🌈</span><span class="name">Warm Up</span></button>
+    <button class="tile t-gold" onclick="go('catch')"><span class="big">⭐</span><span class="name">Catch the Star</span></button>
+    <button class="tile t-teal" onclick="go('voice')"><span class="big">🎵</span><span class="name">My Voice</span></button>
+    <button class="tile t-red" onclick="go('record')"><span class="big">🔴</span><span class="name">Record Me</span></button>
+  </div>
+  <button class="grown-link" onclick="openGrownups()">Grown-ups</button>
+</section>
+
+<!-- SING A SONG -->
+<section id="screen-songs" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>🎤 Sing a Song</h2>
+  <p class="sub">Tap a song!</p>
+  <div class="grid" id="song-grid"></div>
+</section>
+
+<!-- PLAYER -->
+<section id="screen-player" class="screen">
+  <button class="back" onclick="go('songs')">⬅ Songs</button>
+  <h2 id="player-title">🎤</h2>
+  <div id="player-media"></div>
+  <div id="player-lyrics"></div>
+  <div class="card center">
+    <p><b>🎙️ Singing meter</b></p>
+    <div class="meter"><div class="meterfill" id="pitch-fill"></div></div>
+    <p id="pitch-label" style="font-size:26px;font-weight:900;margin:6px 0">Tap the button, then sing!</p>
+    <button class="btn blue" id="pitch-btn" onclick="togglePitchMeter()">🎙️ Turn on my voice meter</button>
+  </div>
+  <button class="btn" onclick="sangIt()">🌟 I sang it! 🌟</button>
+</section>
+
+<!-- WARM UP -->
+<section id="screen-warmup" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>🌈 Warm Up</h2>
+  <div class="steps" id="warm-steps">🎈 ⚪ ⚪</div>
+
+  <div class="card" id="warm-1">
+    <h2>🎈 Breathe</h2>
+    <p class="center">Breathe in as the balloon grows.<br>Breathe out as it shrinks.</p>
+    <div class="balloon-wrap"><span class="balloon" id="balloon">🎈</span></div>
+    <div class="count" id="breath-count"></div>
+    <button class="btn purple" id="breath-btn" onclick="startBreathing()">▶️ Start breathing</button>
+    <button class="btn grey" onclick="warmStep(2)">Next ➡️</button>
+  </div>
+
+  <div class="card" id="warm-2" style="display:none">
+    <h2>🚨 Siren</h2>
+    <p class="center">Listen, then sing along:<br><b>ooooo</b> up high, then down low!</p>
+    <div class="count">〰️🎵〰️</div>
+    <button class="btn purple" onclick="playSiren()">▶️ Play the siren</button>
+    <button class="btn" onclick="warmStep(3)">I did it! ➡️</button>
+  </div>
+
+  <div class="card" id="warm-3" style="display:none">
+    <h2>🎯 Match the note</h2>
+    <p class="center">Listen to the note. Then sing the same note!</p>
+    <div class="count" id="match-face">👂</div>
+    <p class="center" id="match-msg" style="font-size:24px;font-weight:800">Tap play first.</p>
+    <button class="btn purple" onclick="playMatchNote()">▶️ Play the note</button>
+    <button class="btn blue" id="match-mic-btn" onclick="startMatchMic()">🎙️ Listen to me sing</button>
+    <button class="btn" onclick="finishWarmup()">🌟 I sang it!</button>
+  </div>
+</section>
+
+<!-- CATCH THE STAR -->
+<section id="screen-catch" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>⭐ Catch the Star</h2>
+  <p class="sub">Sing higher or lower to move your star.<br>Hold it on the gold star to catch it!</p>
+  <div class="stats"><div class="stat">⭐ Caught: <span id="catch-score">0</span> / 5</div><div class="stat">🎵 <span id="catch-note">?</span></div></div>
+  <div class="sky">
+    <div class="moon">🌙</div>
+    <div class="star-target" id="star-target" style="bottom:50%">⭐</div>
+    <div class="star-me" id="star-me" style="bottom:20%">🌟</div>
+  </div>
+  <div class="holdbar"><div class="holdfill" id="hold-fill"></div></div>
+  <p class="center" id="catch-msg" style="font-size:23px;font-weight:800">Tap start, then sing!</p>
+  <button class="btn purple" onclick="playTargetTone()">🔊 Hear the star note</button>
+  <button class="btn blue" id="catch-mic-btn" onclick="startCatchMic()">🎙️ Sing to move my star</button>
+  <div class="card">
+    <p class="center"><b>No microphone? Slide and hold!</b></p>
+    <input type="range" id="catch-slider" min="55" max="77" step="0.1" value="60" aria-label="Move my star">
+    <p class="center note">⬇️ low &nbsp;&nbsp;•&nbsp;&nbsp; high ⬆️</p>
+  </div>
+</section>
+
+<!-- MY VOICE -->
+<section id="screen-voice" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>🎵 My Voice</h2>
+  <p class="sub">How low and how high can you sing?</p>
+  <div class="card center">
+    <p style="font-size:56px;margin:4px">🐻⬇️</p>
+    <p><b>Sing your lowest note</b> and hold it.</p>
+    <p id="low-result" style="font-size:26px;font-weight:900">Not tried yet</p>
+    <button class="btn blue" onclick="measureVoice('low')">🎙️ Sing low</button>
+  </div>
+  <div class="card center">
+    <p style="font-size:56px;margin:4px">🐦⬆️</p>
+    <p><b>Sing your highest note</b> and hold it.</p>
+    <p id="high-result" style="font-size:26px;font-weight:900">Not tried yet</p>
+    <button class="btn orange" onclick="measureVoice('high')">🎙️ Sing high</button>
+  </div>
+  <div class="card center" id="range-card" style="display:none">
+    <p style="font-size:30px;font-weight:900" id="range-text"></p>
+  </div>
+  <p class="note center" id="voice-fallback"></p>
+</section>
+
+<!-- RECORD ME -->
+<section id="screen-record" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>🔴 Record Me</h2>
+  <p class="sub">Sing, then listen to yourself!</p>
+  <div class="rec-dot" id="rec-status"></div>
+  <button class="btn" id="rec-btn" onclick="toggleRecord()" style="background:linear-gradient(145deg,#ef4444,#b91c1c)">🔴 Start recording</button>
+  <p class="note center" id="rec-fallback"></p>
+  <h2 style="font-size:30px">🎧 My recordings</h2>
+  <div id="rec-list"></div>
+</section>
+
+<!-- GROWN-UPS -->
+<section id="screen-grownups" class="screen">
+  <button class="back" onclick="go('home')">⬅ Home</button>
+  <h2>Grown-ups</h2>
+
+  <div class="card" id="gate-card">
+    <p class="center" style="font-size:26px"><b>Quick check:</b><br><span id="gate-q"></span></p>
+    <label for="gate-a">Answer</label>
+    <input type="number" id="gate-a" inputmode="numeric" autocomplete="off">
+    <button class="btn purple" onclick="checkGate()">Open</button>
+    <p class="note center" id="gate-msg"></p>
+  </div>
+
+  <div id="grownups-main" style="display:none">
+    <div class="card">
+      <h2 style="font-size:30px">Add a song</h2>
+      <p class="note">Paste a YouTube link for a song your child loves, or upload an audio file you own. Songs and recordings stay saved on this device only. Uploaded audio is stored on this iPad and plays from here.</p>
+      <label for="song-slot">Put it here</label>
+      <select id="song-slot">
+        <option value="frozen">❄️ Frozen</option>
+        <option value="moana">🌊 Moana</option>
+        <option value="dance">🐵 Dance Monkey</option>
+        <option value="disney">✨ Disney Favorites</option>
+        <option value="extra">➕ Extra song (new tile)</option>
+      </select>
+      <label for="song-url">YouTube link</label>
+      <input type="url" id="song-url" placeholder="Paste a YouTube link here" autocomplete="off">
+      <label for="song-file">…or upload an audio file (MP3 etc.)</label>
+      <input type="file" id="song-file" accept="audio/*">
+      <label for="song-title">Song title (optional — we try to fill it from YouTube)</label>
+      <input type="text" id="song-title" placeholder="Song title" autocomplete="off">
+      <label for="song-lyrics">Lyrics to show in big print (optional, typed by you)</label>
+      <textarea id="song-lyrics" placeholder="Type or paste lyrics here if you want them shown while singing."></textarea>
+      <button class="btn" id="add-song-btn" onclick="addSong()">➕ Add this song</button>
+      <p class="note center" id="add-msg"></p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:30px">Songs on this device</h2>
+      <div id="grown-song-list"></div>
+    </div>
+    <p class="note center">Microphone features need this page opened over https. Everything else works offline once loaded. Progress, songs and recordings are saved only on this device — no account, no sign-in.</p>
+  </div>
+</section>
+
+</div>
+<div class="burst" id="burst">⭐🎉🌟🎉⭐</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- state ---------- */
+var LS_KEY = "learntosing_v1";
+var SLOTS = [
+  {id:"frozen", label:"Frozen", emoji:"❄️", cls:"t-ice"},
+  {id:"moana", label:"Moana", emoji:"🌊", cls:"t-ocean"},
+  {id:"dance", label:"Dance Monkey", emoji:"🐵", cls:"t-jungle"},
+  {id:"disney", label:"Disney Favorites", emoji:"✨", cls:"t-magic"}
+];
+function defaultState(){
+  return {xp:0, stars:0, streak:0, lastDay:"", warmupDay:"",
+    slots:{frozen:null,moana:null,dance:null,disney:null},
+    extras:[], range:null};
+}
+var state = defaultState();
+try{
+  var raw = localStorage.getItem(LS_KEY);
+  if(raw){ var p = JSON.parse(raw); if(p && typeof p === "object"){ state = Object.assign(defaultState(), p); state.slots = Object.assign(defaultState().slots, p.slots||{}); if(!Array.isArray(state.extras)) state.extras=[]; } }
+}catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function todayStr(d){ d = d || new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function touchStreak(){
+  var t = todayStr();
+  if(state.lastDay === t) return;
+  var y = new Date(); y.setDate(y.getDate()-1);
+  state.streak = (state.lastDay === todayStr(y)) ? (state.streak||0)+1 : 1;
+  state.lastDay = t; save();
+}
+function levelFor(xp){ return Math.floor(Math.sqrt(xp/50))+1; }
+function xpForLevel(l){ return 50*(l-1)*(l-1); }
+function renderStats(){
+  document.getElementById("stat-stars").textContent = state.stars;
+  document.getElementById("stat-xp").textContent = state.xp;
+  var lv = levelFor(state.xp);
+  document.getElementById("stat-level").textContent = lv;
+  document.getElementById("stat-streak").textContent = state.streak;
+  var cur = xpForLevel(lv), next = xpForLevel(lv+1);
+  var pct = next>cur ? Math.min(100, Math.round((state.xp-cur)/(next-cur)*100)) : 100;
+  document.getElementById("xp-fill").style.width = pct+"%";
+}
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+function burst(){
+  var b = document.getElementById("burst");
+  b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+  setTimeout(function(){ b.classList.remove("show"); }, 1500);
+}
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.95; u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function award(xp, stars, msg){
+  var before = levelFor(state.xp);
+  state.xp += xp; state.stars += stars;
+  touchStreak(); save(); renderStats(); burst();
+  var after = levelFor(state.xp);
+  if(after > before){ toast("🏆 Level "+after+"! "+msg); speak("Wow Jaelin! Level "+after+"!"); }
+  else { toast(msg+"  +"+stars+" ⭐  +"+xp+" XP"); }
+}
+
+/* ---------- helpers ---------- */
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function uid(){ return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function freqToMidi(f){ return 69 + 12*Math.log2(f/440); }
+function midiToFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function midiName(m){ m = Math.round(m); return NOTE_NAMES[((m%12)+12)%12] + (Math.floor(m/12)-1); }
+
+/* ---------- audio tones ---------- */
+var audioCtx = null;
+function getCtx(){
+  if(!audioCtx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    audioCtx = new AC();
+  }
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, seconds, type){
+  var ctx = getCtx(); if(!ctx) return;
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+seconds);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime+seconds+0.05);
+}
+function playSiren(){
+  var ctx = getCtx(); if(!ctx){ toast("Sound is not available here."); return; }
+  var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = "sine";
+  o.frequency.setValueAtTime(300, t);
+  o.frequency.exponentialRampToValueAtTime(720, t+1.8);
+  o.frequency.exponentialRampToValueAtTime(300, t+3.6);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.22, t+0.15);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+3.8);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+3.9);
+  speak("Sing along with the siren!");
+}
+
+/* ---------- microphone pitch (autocorrelation) ---------- */
+var micCleanup = null;
+function stopMic(){ if(micCleanup){ try{ micCleanup(); }catch(e){} micCleanup = null; } }
+function autoCorrelate(buf, sampleRate){
+  var SIZE = buf.length, rms = 0, i;
+  for(i=0;i<SIZE;i++) rms += buf[i]*buf[i];
+  rms = Math.sqrt(rms/SIZE);
+  if(rms < 0.01) return -1;
+  var r1 = 0, r2 = SIZE-1, thres = 0.2;
+  for(i=0;i<SIZE/2;i++){ if(Math.abs(buf[i]) < thres){ r1 = i; break; } }
+  for(i=1;i<SIZE/2;i++){ if(Math.abs(buf[SIZE-i]) < thres){ r2 = SIZE-i; break; } }
+  buf = buf.slice(r1, r2);
+  SIZE = buf.length;
+  if(SIZE < 64) return -1;
+  var c = new Array(SIZE).fill(0), j;
+  for(i=0;i<SIZE;i++){ for(j=0;j<SIZE-i;j++){ c[i] += buf[j]*buf[j+i]; } }
+  var d = 0;
+  while(d < SIZE-1 && c[d] > c[d+1]) d++;
+  var maxval = -1, maxpos = -1;
+  for(i=d;i<SIZE;i++){ if(c[i] > maxval){ maxval = c[i]; maxpos = i; } }
+  if(maxpos <= 0) return -1;
+  var T0 = maxpos;
+  var x1 = c[T0-1]||0, x2 = c[T0], x3 = c[T0+1]||0;
+  var a = (x1 + x3 - 2*x2)/2, b = (x3 - x1)/2;
+  if(a) T0 = T0 - b/(2*a);
+  var freq = sampleRate/T0;
+  if(freq < 80 || freq > 1200) return -1;
+  return freq;
+}
+/* onPitch(freqOrMinus1). Returns a promise resolving true if mic started. */
+function startPitch(onPitch){
+  stopMic();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false}}).then(function(stream){
+    var ctx = getCtx(); if(!ctx){ stream.getTracks().forEach(function(t){t.stop();}); return false; }
+    var src = ctx.createMediaStreamSource(stream);
+    var analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    src.connect(analyser);
+    var buf = new Float32Array(analyser.fftSize);
+    var raf = 0, alive = true;
+    function loop(){
+      if(!alive) return;
+      analyser.getFloatTimeDomainData(buf);
+      var f = autoCorrelate(buf.slice(), ctx.sampleRate);
+      onPitch(f);
+      raf = requestAnimationFrame(loop);
+    }
+    loop();
+    micCleanup = function(){
+      alive = false; cancelAnimationFrame(raf);
+      try{ src.disconnect(); }catch(e){}
+      stream.getTracks().forEach(function(t){ t.stop(); });
+    };
+    return true;
+  }).catch(function(){ return false; });
+}
+
+/* ---------- IndexedDB (audio blobs + recordings) ---------- */
+var idbPromise = null;
+function idb(){
+  if(idbPromise) return idbPromise;
+  idbPromise = new Promise(function(resolve, reject){
+    if(!window.indexedDB){ reject(new Error("no indexeddb")); return; }
+    var req = indexedDB.open("learntosing_db", 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if(!db.objectStoreNames.contains("audio")) db.createObjectStore("audio");
+      if(!db.objectStoreNames.contains("recordings")) db.createObjectStore("recordings", {keyPath:"id"});
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+  return idbPromise;
+}
+function idbPut(store, value, key){
+  return idb().then(function(db){
+    return new Promise(function(resolve, reject){
+      var tx = db.transaction(store, "readwrite");
+      var req = (key === undefined) ? tx.objectStore(store).put(value) : tx.objectStore(store).put(value, key);
+      req.onsuccess = function(){ resolve(); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  });
+}
+function idbGet(store, key){
+  return idb().then(function(db){
+    return new Promise(function(resolve, reject){
+      var req = db.transaction(store, "readonly").objectStore(store).get(key);
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  });
+}
+function idbDelete(store, key){
+  return idb().then(function(db){
+    return new Promise(function(resolve, reject){
+      var req = db.transaction(store, "readwrite").objectStore(store).delete(key);
+      req.onsuccess = function(){ resolve(); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  });
+}
+function idbAll(store){
+  return idb().then(function(db){
+    return new Promise(function(resolve, reject){
+      var req = db.transaction(store, "readonly").objectStore(store).getAll();
+      req.onsuccess = function(){ resolve(req.result || []); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  });
+}
+
+/* ---------- navigation ---------- */
+var timers = [];
+function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+var currentSong = null, objectUrls = [];
+function revokeUrls(){ objectUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); objectUrls = []; }
+function go(name){
+  stopMic(); clearTimers(); revokeUrls();
+  if(recorder && recorder.state === "recording" && name !== "record") recorder.stop();
+  pitchMeterOn = false;
+  var pb = document.getElementById("pitch-btn");
+  if(pb) pb.textContent = "🎙️ Turn on my voice meter";
+  document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
+  document.getElementById("screen-"+name).classList.add("on");
+  window.scrollTo(0,0);
+  renderStats();
+  if(name === "songs") renderSongs();
+  if(name === "warmup") warmStep(1);
+  if(name === "catch") setupCatch();
+  if(name === "record") renderRecordings();
+  if(name === "voice") renderRange();
+  if(name === "home") renderStats();
+}
+
+/* ---------- sing a song ---------- */
+function allSongs(){
+  var out = [];
+  SLOTS.forEach(function(slot){ if(state.slots[slot.id]) out.push({where:slot.id, song:state.slots[slot.id]}); });
+  state.extras.forEach(function(song){ out.push({where:"extra", song:song}); });
+  return out;
+}
+function renderSongs(){
+  var grid = document.getElementById("song-grid");
+  grid.innerHTML = "";
+  SLOTS.forEach(function(slot){
+    var song = state.slots[slot.id];
+    var b = document.createElement("button");
+    b.className = "tile " + slot.cls;
+    if(song){
+      b.innerHTML = (song.thumb ? '<img class="thumb" alt="" src="'+esc(song.thumb)+'">' : '<span class="big">'+slot.emoji+'</span>')
+        + '<span class="name">'+esc(song.title || slot.label)+'</span><span class="small">Tap to sing! 🎤</span>';
+      b.onclick = function(){ openPlayer(song); };
+    }else{
+      b.innerHTML = '<span class="big">'+slot.emoji+'</span><span class="name">'+esc(slot.label)+'</span><span class="small">Ask a grown-up 💛</span>';
+      b.onclick = function(){ openGrownups(slot.id); };
+    }
+    grid.appendChild(b);
+  });
+  state.extras.forEach(function(song){
+    var b = document.createElement("button");
+    b.className = "tile t-song";
+    b.innerHTML = (song.thumb ? '<img class="thumb" alt="" src="'+esc(song.thumb)+'">' : '<span class="big">🎶</span>')
+      + '<span class="name">'+esc(song.title || "My Song")+'</span><span class="small">Tap to sing! 🎤</span>';
+    b.onclick = function(){ openPlayer(song); };
+    grid.appendChild(b);
+  });
+}
+function openPlayer(song){
+  currentSong = song;
+  go("player");
+  document.getElementById("player-title").textContent = "🎤 " + (song.title || "My Song");
+  var media = document.getElementById("player-media");
+  media.innerHTML = "";
+  if(song.type === "youtube" && song.videoId){
+    var wrap = document.createElement("div");
+    wrap.className = "video";
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(song.videoId) + "?rel=0";
+    iframe.title = song.title || "Song video";
+    iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
+    iframe.setAttribute("allowfullscreen", "");
+    wrap.appendChild(iframe);
+    media.appendChild(wrap);
+  }else if(song.type === "audio" && song.audioId){
+    var audio = document.createElement("audio");
+    audio.controls = true;
+    media.appendChild(audio);
+    idbGet("audio", song.audioId).then(function(blob){
+      if(blob){ var url = URL.createObjectURL(blob); objectUrls.push(url); audio.src = url; }
+      else media.innerHTML = '<div class="card center"><p>😢 This song file is missing on this device. Ask a grown-up to add it again.</p></div>';
+    }).catch(function(){
+      media.innerHTML = '<div class="card center"><p>😢 This song could not be loaded on this device.</p></div>';
+    });
+  }
+  var lyr = document.getElementById("player-lyrics");
+  if(song.lyrics && song.lyrics.trim()){
+    lyr.innerHTML = '<div class="lyrics">'+esc(song.lyrics)+'</div>';
+  }else{
+    lyr.innerHTML = '<p class="sub">🎶 Sing along! 🎶</p>';
+  }
+  document.getElementById("pitch-fill").style.width = "0%";
+  document.getElementById("pitch-label").textContent = "Tap the button, then sing!";
+  speak("Let's sing " + (song.title || "your song") + "!");
+}
+var pitchMeterOn = false;
+function togglePitchMeter(){
+  var btn = document.getElementById("pitch-btn");
+  var label = document.getElementById("pitch-label");
+  if(pitchMeterOn){
+    stopMic(); pitchMeterOn = false;
+    btn.textContent = "🎙️ Turn on my voice meter";
+    label.textContent = "Meter off. You can still sing!";
+    document.getElementById("pitch-fill").style.width = "0%";
+    return;
+  }
+  label.textContent = "Listening… sing! 🎶";
+  startPitch(function(f){
+    if(f > 0){
+      var m = freqToMidi(f);
+      var pct = Math.max(4, Math.min(100, (m-52)/(79-52)*100));
+      document.getElementById("pitch-fill").style.width = pct+"%";
+      label.textContent = "🎵 " + midiName(m) + " 🎵";
+    }
+  }).then(function(ok){
+    if(ok){ pitchMeterOn = true; btn.textContent = "⏹️ Turn off my voice meter"; }
+    else label.textContent = "No microphone here — just sing! 🎤";
+  });
+}
+function sangIt(){
+  stopMic(); pitchMeterOn = false;
+  award(15, 3, "🌟 Great singing, Jaelin!");
+  speak("Great singing, Jaelin!");
+  later(function(){ go("songs"); }, 1600);
+}
+
+/* ---------- grown-ups ---------- */
+var gateAnswer = null, gateOpen = false, pendingSlot = null;
+function openGrownups(slotId){
+  pendingSlot = slotId || null;
+  go("grownups");
+  if(gateOpen){ showGrownupsMain(); return; }
+  var a = 3 + Math.floor(Math.random()*7), b = 2 + Math.floor(Math.random()*7);
+  gateAnswer = a + b;
+  document.getElementById("gate-q").textContent = a + " + " + b + " = ?";
+  document.getElementById("gate-a").value = "";
+  document.getElementById("gate-msg").textContent = "";
+  document.getElementById("gate-card").style.display = "block";
+  document.getElementById("grownups-main").style.display = "none";
+}
+function checkGate(){
+  var v = parseInt(document.getElementById("gate-a").value, 10);
+  if(v === gateAnswer){ gateOpen = true; showGrownupsMain(); }
+  else document.getElementById("gate-msg").textContent = "Not quite — try again.";
+}
+function showGrownupsMain(){
+  document.getElementById("gate-card").style.display = "none";
+  document.getElementById("grownups-main").style.display = "block";
+  if(pendingSlot) document.getElementById("song-slot").value = pendingSlot;
+  pendingSlot = null;
+  renderGrownSongList();
+}
+function parseYouTubeId(url){
+  if(!url) return null;
+  url = String(url).trim();
+  var m = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url;
+  return null;
+}
+function addSong(){
+  var msg = document.getElementById("add-msg");
+  var slot = document.getElementById("song-slot").value;
+  var url = document.getElementById("song-url").value.trim();
+  var title = document.getElementById("song-title").value.trim();
+  var lyrics = document.getElementById("song-lyrics").value;
+  var fileInput = document.getElementById("song-file");
+  var file = fileInput.files && fileInput.files[0];
+  var btn = document.getElementById("add-song-btn");
+  btn.disabled = true; msg.textContent = "Adding…";
+
+  function finish(song){
+    var old = (slot !== "extra") ? state.slots[slot] : null;
+    if(old && old.type === "audio" && old.audioId) idbDelete("audio", old.audioId).catch(function(){});
+    if(slot === "extra") state.extras.push(song);
+    else state.slots[slot] = song;
+    save();
+    btn.disabled = false;
+    msg.textContent = "✅ Added: " + song.title;
+    document.getElementById("song-url").value = "";
+    document.getElementById("song-title").value = "";
+    document.getElementById("song-lyrics").value = "";
+    fileInput.value = "";
+    renderGrownSongList();
+    toast("🎵 Song added!");
+  }
+  function fail(text){ btn.disabled = false; msg.textContent = text; }
+
+  if(file){
+    var audioId = uid();
+    idbPut("audio", file, audioId).then(function(){
+      finish({id:uid(), type:"audio", audioId:audioId,
+        title: title || file.name.replace(/\.[^.]+$/, "") || "My Song",
+        thumb:"", lyrics:lyrics});
+    }).catch(function(){ fail("Could not save that audio file on this device."); });
+    return;
+  }
+  var videoId = parseYouTubeId(url);
+  if(!videoId){ fail("Paste a YouTube link, or choose an audio file."); return; }
+  var fallbackThumb = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+  var oembed = "https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId) + "&format=json";
+  fetch(oembed).then(function(r){ if(!r.ok) throw new Error("oembed"); return r.json(); })
+    .then(function(data){
+      finish({id:uid(), type:"youtube", videoId:videoId,
+        title: title || data.title || "My Song",
+        thumb: data.thumbnail_url || fallbackThumb, lyrics:lyrics});
+    })
+    .catch(function(){
+      finish({id:uid(), type:"youtube", videoId:videoId,
+        title: title || "My Song", thumb:fallbackThumb, lyrics:lyrics});
+    });
+}
+function renderGrownSongList(){
+  var list = document.getElementById("grown-song-list");
+  list.innerHTML = "";
+  var items = allSongs();
+  if(!items.length){
+    list.innerHTML = '<p class="note">No songs yet. Add one above — it will appear as a big tile under Sing a Song.</p>';
+    return;
+  }
+  items.forEach(function(item){
+    var slotLabel = item.where === "extra" ? "Extra song" :
+      (SLOTS.filter(function(s){ return s.id === item.where; })[0] || {}).label || item.where;
+    var row = document.createElement("div");
+    row.className = "songrow";
+    row.innerHTML = '<div class="grow">'+esc(item.song.title || "My Song")+'<div class="note">'+esc(slotLabel)+' • '+(item.song.type === "youtube" ? "YouTube" : "Uploaded audio")+'</div></div>';
+    var del = document.createElement("button");
+    del.className = "del"; del.textContent = "Delete";
+    del.onclick = function(){ deleteSong(item.where, item.song); };
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+function deleteSong(where, song){
+  if(song.type === "audio" && song.audioId) idbDelete("audio", song.audioId).catch(function(){});
+  if(where === "extra") state.extras = state.extras.filter(function(s){ return s.id !== song.id; });
+  else if(state.slots[where] && state.slots[where].id === song.id) state.slots[where] = null;
+  save(); renderGrownSongList();
+  toast("Song deleted.");
+}
+
+/* ---------- warm up ---------- */
+var matchMidi = 64, matchDone = false;
+function warmStep(n){
+  stopMic(); clearTimers();
+  [1,2,3].forEach(function(i){
+    document.getElementById("warm-"+i).style.display = (i === n) ? "block" : "none";
+  });
+  var faces = ["🎈","🚨","🎯"];
+  document.getElementById("warm-steps").textContent =
+    faces.map(function(f,i){ return i < n-1 ? "✅" : (i === n-1 ? f : "⚪"); }).join(" ");
+  if(n === 3){
+    matchMidi = 60 + [0,2,4,5,7][Math.floor(Math.random()*5)];
+    matchDone = false;
+    document.getElementById("match-face").textContent = "👂";
+    document.getElementById("match-msg").textContent = "Tap play first.";
+  }
+}
+function startBreathing(){
+  clearTimers();
+  var balloon = document.getElementById("balloon");
+  var count = document.getElementById("breath-count");
+  var btn = document.getElementById("breath-btn");
+  btn.disabled = true;
+  speak("Breathe in as the balloon grows.");
+  var round = 0;
+  function cycle(){
+    if(round >= 3){
+      count.textContent = "🌟";
+      btn.disabled = false; btn.textContent = "▶️ Breathe again";
+      speak("Great breathing! Tap next.");
+      return;
+    }
+    round++;
+    balloon.style.transform = "scale(2.1)";
+    count.textContent = "Breathe in…";
+    [1,2,3,4].forEach(function(n){ later(function(){ count.textContent = n; }, n*900); });
+    later(function(){
+      balloon.style.transform = "scale(1)";
+      count.textContent = "Breathe out…";
+      [1,2,3,4].forEach(function(n){ later(function(){ count.textContent = n; }, n*900); });
+    }, 4000);
+    later(cycle, 8000);
+  }
+  balloon.style.transform = "scale(1)";
+  later(cycle, 60);
+}
+function playMatchNote(){
+  playTone(midiToFreq(matchMidi), 1.6);
+  document.getElementById("match-face").textContent = "🎵";
+  document.getElementById("match-msg").textContent = "Now sing that note!";
+  speak("Now sing that note!");
+}
+function startMatchMic(){
+  var msg = document.getElementById("match-msg");
+  msg.textContent = "Listening… sing the note! 🎶";
+  startPitch(function(f){
+    if(matchDone || f <= 0) return;
+    var diff = Math.abs(freqToMidi(f) - matchMidi);
+    if(diff <= 1){
+      matchDone = true;
+      document.getElementById("match-face").textContent = "🌟";
+      msg.textContent = "You got it! Tap the green button!";
+      speak("You got it!");
+      stopMic();
+    }else if(diff <= 3){
+      document.getElementById("match-face").textContent = "😊";
+      msg.textContent = "So close! Keep going…";
+    }else{
+      document.getElementById("match-face").textContent = "🎶";
+      msg.textContent = freqToMidi(f) < matchMidi ? "A little higher ⬆️" : "A little lower ⬇️";
+    }
+  }).then(function(ok){
+    if(!ok) msg.textContent = "No microphone here — sing the note, then tap the green button!";
+  });
+}
+function finishWarmup(){
+  stopMic(); clearTimers();
+  var first = state.warmupDay !== todayStr();
+  state.warmupDay = todayStr(); save();
+  award(first ? 20 : 5, first ? 3 : 1, "🌈 Warm-up done!");
+  speak("Warm-up done. Your voice is ready!");
+  warmStep(1);
+  later(function(){ go("home"); }, 1600);
+}
+
+/* ---------- catch the star ---------- */
+var catchTarget = 64, catchScore = 0, catchHold = 0, catchLast = 0, catchPlaying = false, myMidi = 60;
+function midiToBottom(m){ return Math.max(4, Math.min(88, (m-54)/(78-54)*100)) + "%"; }
+function newTarget(){
+  catchTarget = 60 + Math.floor(Math.random()*13); /* C4..C5 */
+  catchHold = 0;
+  document.getElementById("star-target").style.bottom = midiToBottom(catchTarget);
+  document.getElementById("catch-note").textContent = midiName(catchTarget);
+  document.getElementById("hold-fill").style.width = "0%";
+}
+function setupCatch(){
+  catchScore = 0; catchPlaying = true; catchHold = 0; myMidi = 60;
+  document.getElementById("catch-score").textContent = "0";
+  document.getElementById("catch-slider").value = 60;
+  document.getElementById("star-me").style.bottom = midiToBottom(myMidi);
+  document.getElementById("catch-msg").textContent = "Tap start, then sing!";
+  newTarget();
+}
+function playTargetTone(){ playTone(midiToFreq(catchTarget), 1.4); }
+function updateCatch(midi){
+  if(!catchPlaying) return;
+  myMidi = midi;
+  document.getElementById("star-me").style.bottom = midiToBottom(midi);
+  var now = performance.now();
+  var dt = catchLast ? Math.min(0.1, (now-catchLast)/1000) : 0;
+  catchLast = now;
+  if(Math.abs(midi - catchTarget) <= 1){
+    catchHold += dt;
+    document.getElementById("catch-msg").textContent = "Hold it there… ⭐";
+  }else{
+    catchHold = Math.max(0, catchHold - dt*1.5);
+    document.getElementById("catch-msg").textContent = midi < catchTarget ? "Sing higher ⬆️" : "Sing lower ⬇️";
+  }
+  document.getElementById("hold-fill").style.width = Math.min(100, catchHold/1.2*100)+"%";
+  if(catchHold >= 1.2){
+    catchScore++;
+    document.getElementById("catch-score").textContent = catchScore;
+    playTone(midiToFreq(catchTarget)*2, 0.5);
+    if(catchScore >= 5){
+      catchPlaying = false; stopMic();
+      document.getElementById("catch-msg").textContent = "🌟 You caught them all!";
+      award(25, 5, "⭐ Star catcher!");
+      speak("You caught all the stars!");
+    }else{
+      toast("⭐ Caught it! "+catchScore+" of 5");
+      speak("Caught it!");
+      newTarget();
+      later(playTargetTone, 500);
+    }
+  }
+}
+function startCatchMic(){
+  document.getElementById("catch-msg").textContent = "Listening… sing! 🎶";
+  playTargetTone();
+  startPitch(function(f){ if(f > 0) updateCatch(freqToMidi(f)); }).then(function(ok){
+    if(!ok) document.getElementById("catch-msg").textContent = "No microphone here — use the slider below and hold!";
+    else document.getElementById("catch-msg").textContent = "Sing to move your star! 🌟";
+  });
+}
+document.getElementById("catch-slider").addEventListener("input", function(e){
+  catchLast = 0;
+  updateCatch(parseFloat(e.target.value));
+  /* keep checking hold while slider is held still */
+  var val = parseFloat(e.target.value);
+  var iv = setInterval(function(){
+    if(!catchPlaying || parseFloat(document.getElementById("catch-slider").value) !== val){ clearInterval(iv); return; }
+    updateCatch(val);
+  }, 100);
+  later(function(){ clearInterval(iv); }, 4000);
+});
+
+/* ---------- my voice ---------- */
+function kidRangeText(low, high){
+  var span = Math.round(high-low);
+  var words = span >= 12 ? "a whole rainbow of notes 🌈" :
+              span >= 8 ? "lots and lots of notes 🎶" :
+              span >= 5 ? "a bunch of notes 🎵" : "some lovely notes 💛";
+  return "Your voice can sing " + words + "!<br>🐻 " + midiName(low) + " to 🐦 " + midiName(high);
+}
+function renderRange(){
+  var low = document.getElementById("low-result");
+  var high = document.getElementById("high-result");
+  if(state.range && state.range.low) low.textContent = "🐻 " + midiName(state.range.low);
+  if(state.range && state.range.high) high.textContent = "🐦 " + midiName(state.range.high);
+  if(state.range && state.range.low && state.range.high){
+    document.getElementById("range-card").style.display = "block";
+    document.getElementById("range-text").innerHTML = kidRangeText(state.range.low, state.range.high);
+  }
+}
+function measureVoice(which){
+  var label = document.getElementById(which === "low" ? "low-result" : "high-result");
+  var fallback = document.getElementById("voice-fallback");
+  label.textContent = "Listening… sing and hold! 🎶";
+  speak(which === "low" ? "Sing your lowest note." : "Sing your highest note.");
+  var best = null, samples = 0;
+  startPitch(function(f){
+    if(f <= 0) return;
+    var m = freqToMidi(f);
+    if(m < 45 || m > 84) return;
+    samples++;
+    if(best === null || (which === "low" ? m < best : m > best)) best = m;
+    label.textContent = (which === "low" ? "🐻 " : "🐦 ") + midiName(m) + " …";
+  }).then(function(ok){
+    if(!ok){
+      label.textContent = "Not tried yet";
+      fallback.textContent = "🎙️ This game needs a microphone. Ask a grown-up to open this page over https and allow the microphone, then try again!";
+      return;
+    }
+    fallback.textContent = "";
+    later(function(){
+      stopMic();
+      if(best !== null && samples >= 5){
+        if(!state.range) state.range = {};
+        state.range[which] = Math.round(best);
+        save(); renderRange();
+        var both = state.range.low && state.range.high;
+        award(both ? 15 : 8, both ? 3 : 2, which === "low" ? "🐻 Low note found!" : "🐦 High note found!");
+        speak("Great note!");
+      }else{
+        label.textContent = "Try again — sing a little louder! 🎤";
+      }
+    }, 5000);
+  });
+}
+
+/* ---------- record me ---------- */
+var recorder = null, recChunks = [], recStream = null;
+function toggleRecord(){
+  var btn = document.getElementById("rec-btn");
+  var status = document.getElementById("rec-status");
+  var fallback = document.getElementById("rec-fallback");
+  if(recorder && recorder.state === "recording"){ recorder.stop(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+    fallback.textContent = "🎙️ Recording needs a microphone and https. Ask a grown-up to open this page over https and allow the microphone.";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream = stream; recChunks = [];
+    try{ recorder = new MediaRecorder(stream); }
+    catch(e){ fallback.textContent = "Recording is not supported on this device."; stream.getTracks().forEach(function(t){t.stop();}); return; }
+    recorder.ondataavailable = function(e){ if(e.data && e.data.size) recChunks.push(e.data); };
+    recorder.onstop = function(){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      btn.textContent = "🔴 Start recording";
+      status.textContent = "";
+      var blob = new Blob(recChunks, {type: recorder.mimeType || "audio/mp4"});
+      var rec = {id:uid(), blob:blob, when:Date.now()};
+      idbPut("recordings", rec).then(function(){
+        return idbAll("recordings");
+      }).then(function(all){
+        all.sort(function(a,b){ return a.when - b.when; });
+        var extra = all.slice(0, Math.max(0, all.length - 10));
+        return Promise.all(extra.map(function(r){ return idbDelete("recordings", r.id); }));
+      }).then(function(){
+        award(10, 2, "🔴 Recording saved!");
+        renderRecordings();
+      }).catch(function(){
+        fallback.textContent = "Could not save that recording on this device.";
+      });
+    };
+    recorder.start();
+    btn.textContent = "⏹️ Stop";
+    status.textContent = "🔴 Recording… sing!";
+    speak("Recording. Sing!");
+  }).catch(function(){
+    fallback.textContent = "🎙️ No microphone permission. Ask a grown-up to allow the microphone, then try again.";
+  });
+}
+function renderRecordings(){
+  var list = document.getElementById("rec-list");
+  list.innerHTML = '<p class="note center">Loading…</p>';
+  idbAll("recordings").then(function(all){
+    revokeUrls();
+    all.sort(function(a,b){ return b.when - a.when; });
+    if(!all.length){
+      list.innerHTML = '<p class="note center">No recordings yet. Tap the red button and sing! 🎤</p>';
+      return;
+    }
+    list.innerHTML = "";
+    all.forEach(function(rec, i){
+      var card = document.createElement("div");
+      card.className = "card";
+      var d = new Date(rec.when);
+      var title = document.createElement("p");
+      title.innerHTML = "<b>🎤 My song " + (all.length - i) + "</b> <span class='note'>" +
+        esc(d.toLocaleDateString()) + " " + esc(d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})) + "</span>";
+      card.appendChild(title);
+      var audio = document.createElement("audio");
+      audio.controls = true;
+      var url = URL.createObjectURL(rec.blob);
+      objectUrls.push(url);
+      audio.src = url;
+      card.appendChild(audio);
+      var del = document.createElement("button");
+      del.className = "del"; del.textContent = "🗑️ Delete";
+      del.onclick = function(){
+        idbDelete("recordings", rec.id).then(renderRecordings).catch(function(){ toast("Could not delete."); });
+      };
+      card.appendChild(del);
+      list.appendChild(card);
+    });
+  }).catch(function(){
+    list.innerHTML = '<p class="note center">Recordings cannot be loaded on this device.</p>';
+  });
+}
+
+/* ---------- start ---------- */
+touchStreak();
+renderStats();
+renderSongs();
+</script>
+</body>
+</html>
