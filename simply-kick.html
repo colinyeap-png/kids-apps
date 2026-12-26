@@ -89,6 +89,29 @@
   .drill-hero { text-align: center; }
   .drill-hero .icon { font-size: clamp(72px, 18vw, 110px); line-height: 1.15; }
   .drill-hero h2 { font-size: clamp(30px, 8vw, 46px); margin: 4px 0; }
+
+  /* Cartoon demo library */
+  .demo-box { background: linear-gradient(180deg,#bae6fd 0 62%,#86efac 62% 100%); border:5px solid #fff;
+    border-radius:26px; box-shadow:0 8px 0 rgba(0,0,0,.15); padding:12px 10px 14px; margin:14px 0; text-align:center; }
+  .demo-box h3 { margin:0 0 6px; font-size:clamp(24px,6vw,34px); color:#14532d; }
+  .demo-svg { width:100%; max-width:560px; height:auto; display:block; margin:0 auto; }
+  .demo-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; padding:0; list-style:none; }
+  .demo-steps li { background:rgba(255,255,255,.82); border:3px solid #bbf7d0; border-radius:16px; padding:9px 7px;
+    font-size:clamp(15px,3.8vw,19px); font-weight:900; line-height:1.25; color:#14532d; }
+  .demo-steps li.on { background:#fef08a; border-color:#eab308; transform:scale(1.04); }
+  .demo-steps b { display:block; font-size:24px; }
+  @media (max-width:560px){ .demo-steps{grid-template-columns:1fr;} .demo-steps li{text-align:left;} .demo-steps b{display:inline;margin-right:6px;} }
+  .demo-controls { display:flex; gap:9px; flex-wrap:wrap; justify-content:center; }
+  .demo-controls button { border:none; border-radius:999px; padding:13px 19px; min-height:54px; cursor:pointer;
+    background:#16a34a; color:#fff; font-size:19px; font-weight:900; box-shadow:0 5px 0 #14532d; }
+  .demo-controls button.alt { background:#fff; color:#14532d; box-shadow:0 5px 0 rgba(0,0,0,.22); }
+  .demo-legend { font-weight:900; color:#14532d; margin-top:9px; font-size:16px; }
+  .mini-demo { margin-top:10px; background:#dcfce7; border-radius:999px; padding:6px 10px; font-weight:900; color:#166534;
+    display:flex; align-items:center; gap:7px; overflow:hidden; }
+  .mini-ball { display:inline-block; animation:miniBall 1.15s ease-in-out infinite alternate; font-size:22px; }
+  .mini-arrow { font-size:22px; color:#15803d; }
+  @keyframes miniBall { from{transform:translateX(0) translateY(0) rotate(0)} to{transform:translateX(42px) translateY(-7px) rotate(160deg)} }
+  @media (prefers-reduced-motion: reduce){ .mini-ball{animation:none;} }
   .instruction { font-size: clamp(18px, 4.5vw, 23px); font-weight: 700; line-height: 1.45; }
   .tip { background: #fef9c3; border: 3px dashed #eab308; border-radius: 18px; padding: 12px 16px; font-size: 17px; font-weight: 700; color: #713f12; margin: 14px 0; }
   .target-line { font-size: 19px; font-weight: 900; color: #166534; }
@@ -120,15 +143,63 @@
   }
   .video-box video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
   .zone {
-    position: absolute; left: 22%; right: 22%; top: 18%; bottom: 8%;
-    border: 5px dashed #facc15; border-radius: 24px; pointer-events: none;
-    transition: background .15s, border-color .15s;
+    position: absolute; border: 4px dashed rgba(255,255,255,.55); border-radius: 24px;
+    pointer-events: none; transition: background .15s, border-color .15s, opacity .15s;
+    display: flex; align-items: flex-start; justify-content: center; opacity: .45;
   }
-  .zone.flash { background: rgba(74,222,128,.45); border-color: #4ade80; }
+  .zone .zlab { margin-top: 6px; background: rgba(0,0,0,.45); color: #fff; font-weight: 900;
+    font-size: clamp(13px,3.5vw,18px); padding: 3px 12px; border-radius: 999px; letter-spacing: 1px; }
+  .zone.active { border: 6px solid #22c55e; background: rgba(34,197,94,.28); opacity: 1;
+    box-shadow: 0 0 0 4px rgba(34,197,94,.35), inset 0 0 34px rgba(34,197,94,.45); }
+  .zone.active .zlab { background: #16a34a; font-size: clamp(18px,5vw,26px); }
+  .zone.flash { background: rgba(74,222,128,.65) !important; border-color: #bbf7d0 !important; }
+  .zone.wrong { border-color: #f87171; background: rgba(248,113,113,.35); opacity: .9; }
+  .zone-left { left: 3%; width: 28%; top: 42%; height: 48%; }
+  .zone-center { left: 36%; width: 28%; top: 42%; height: 48%; }
+  .zone-right { left: 69%; width: 28%; top: 42%; height: 48%; }
+  .zone-front { left: 36%; width: 28%; top: 72%; height: 25%; }
+  .zone-back { left: 36%; width: 28%; top: 13%; height: 34%; }
+  .cone { position: absolute; bottom: 4px; font-size: clamp(20px,5vw,32px); pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .tracker { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border: 5px solid #facc15;
+    border-radius: 50%; pointer-events: none; display: none; box-shadow: 0 0 18px rgba(250,204,21,.9);
+    transition: left .09s linear, top .09s linear; }
+  .tracker::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+    margin: -5px; border-radius: 50%; background: #facc15; }
   .zone-label {
-    position: absolute; left: 50%; top: 10px; transform: translateX(-50%); white-space: nowrap;
-    background: rgba(0,0,0,.55); color: #fff; font-weight: 900; font-size: 15px; padding: 6px 14px; border-radius: 999px; pointer-events: none;
+    position: absolute; left: 50%; top: 8px; transform: translateX(-50%); white-space: nowrap;
+    background: rgba(0,0,0,.65); color: #fff; font-weight: 900; font-size: clamp(17px,4.5vw,24px);
+    padding: 7px 18px; border-radius: 999px; pointer-events: none; z-index: 3;
   }
+  .setup-box { background: #eff6ff; border: 3px dashed #3b82f6; border-radius: 18px; padding: 12px 16px;
+    font-size: 17px; font-weight: 700; color: #1e3a8a; margin: 14px 0; line-height: 1.5; }
+  .calib { position: absolute; inset: 0; background: rgba(5,46,22,.55); z-index: 5; display: none;
+    flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 14px; }
+  .calib.show { display: flex; }
+  .calib h3 { margin: 0 0 4px; font-size: clamp(22px,6vw,32px); }
+  .calib p { margin: 2px 0; font-weight: 800; font-size: clamp(15px,4vw,19px); max-width: 520px; }
+  .ball-circle { width: min(34vw,170px); height: min(34vw,170px); border: 6px dashed #facc15; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 64px; margin: 8px 0;
+    background: rgba(250,204,21,.15); }
+  .ball-circle.found { border-color: #4ade80; background: rgba(74,222,128,.35); }
+  .calib .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .calib button { border: none; border-radius: 999px; padding: 14px 26px; font-size: 21px; font-weight: 900;
+    background: #22c55e; color: #fff; box-shadow: 0 5px 0 #14532d; min-height: 56px; }
+  .calib button.alt { background: #fff; color: #14532d; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  .feet-mark { position: absolute; bottom: 2%; font-size: clamp(22px,6vw,36px); pointer-events: none; opacity: .9; }
+  .hud { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; max-width: 640px; margin: 12px auto 0; }
+  .hud .stat .big { font-size: clamp(20px,5.5vw,30px); }
+  .pace-outer { height: 18px; background: rgba(255,255,255,.8); border-radius: 999px; overflow: hidden;
+    max-width: 640px; margin: 10px auto 0; border: 2px solid #fff; }
+  .pace-bar { height: 100%; width: 0%; background: linear-gradient(90deg,#3b82f6,#22c55e); transition: width .2s; }
+  .pace-lab { text-align: center; font-weight: 900; font-size: 16px; color: #14532d; margin-top: 4px; }
+  .feedback { text-align: center; font-size: clamp(20px,5.5vw,28px); font-weight: 900; min-height: 36px;
+    color: #14532d; margin-top: 8px; }
+  .playlist { margin: 4px 0 18px; }
+  .playlist h3 { margin: 0 0 8px; font-size: clamp(20px,5vw,26px); }
+  .playlist button { display: block; width: 100%; text-align: left; margin: 8px 0; border: 4px solid #fff;
+    background: rgba(255,255,255,.95); border-radius: 20px; padding: 13px 16px; font-size: 19px;
+    font-weight: 900; color: #14532d; box-shadow: 0 5px 0 rgba(0,0,0,.14); min-height: 58px; }
   .motion-outer { height: 14px; background: rgba(255,255,255,.8); border-radius: 999px; overflow: hidden; margin: 10px auto 0; max-width: 640px; border: 2px solid #fff; }
   .motion-bar { height: 100%; width: 0%; background: #f59e0b; }
   .cam-msg {
@@ -230,6 +301,7 @@
       <div class="stat"><div class="big" id="stat-level">1</div><div class="lab">Level</div></div>
     </div>
     <button class="upnext" id="upnext-card" type="button"></button>
+    <div class="playlist"><h3>🎧 Today's Playlist</h3><div id="playlist-list"></div></div>
     <div id="drill-sections"></div>
     <p class="footer-note">Every level is open. Pick any drill you like!</p>
   </section>
@@ -247,9 +319,54 @@
         <h2 id="drill-name">Drill</h2>
         <div class="stars" id="drill-stars"></div>
       </div>
+
+      <div class="demo-box" aria-label="Cartoon drill demonstration">
+        <h3>▶ Watch demo</h3>
+        <svg class="demo-svg" id="demo-svg" viewBox="0 0 400 260" role="img" aria-label="Animated cartoon soccer player demonstrating this drill">
+          <defs><marker id="demo-arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ea580c"/></marker></defs>
+          <circle cx="48" cy="38" r="22" fill="#fde047"/><ellipse cx="330" cy="36" rx="42" ry="16" fill="#fff" opacity=".9"/>
+          <ellipse cx="200" cy="232" rx="150" ry="15" fill="#4ade80"/>
+          <line x1="18" y1="228" x2="382" y2="228" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>
+          <g id="demo-wall" style="display:none"><rect x="340" y="72" width="34" height="156" rx="5" fill="#fca5a5" stroke="#991b1b" stroke-width="4"/><path d="M340 112h34M340 152h34M340 192h34M357 72v40M350 112v40M364 152v40" stroke="#991b1b" stroke-width="3"/></g>
+          <g id="demo-cones" style="display:none">
+            <path d="M104 228 L122 178 L140 228 Z" fill="#fb923c" stroke="#c2410c" stroke-width="4"/><rect x="98" y="224" width="48" height="10" rx="4" fill="#ea580c"/>
+            <path d="M260 228 L278 178 L296 228 Z" fill="#fb923c" stroke="#c2410c" stroke-width="4"/><rect x="254" y="224" width="48" height="10" rx="4" fill="#ea580c"/>
+          </g>
+          <ellipse id="demo-target-a" cx="150" cy="218" rx="34" ry="13" fill="none" stroke="#16a34a" stroke-width="6"/>
+          <ellipse id="demo-target-b" cx="250" cy="218" rx="34" ry="13" fill="none" stroke="#16a34a" stroke-width="6"/>
+          <polyline id="demo-trail" points="" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".95"/>
+          <line id="demo-arrow" x1="0" y1="0" x2="0" y2="0" stroke="#ea580c" stroke-width="7" stroke-linecap="round" marker-end="url(#demo-arrowhead)"/>
+          <!-- legs behind ball -->
+          <line id="demo-thigh-l" stroke="#1e3a8a" stroke-width="17" stroke-linecap="round"/><line id="demo-shin-l" stroke="#f2c29b" stroke-width="13" stroke-linecap="round"/>
+          <line id="demo-thigh-r" stroke="#1e3a8a" stroke-width="17" stroke-linecap="round"/><line id="demo-shin-r" stroke="#f2c29b" stroke-width="13" stroke-linecap="round"/>
+          <g id="demo-upper">
+            <path d="M172 82 Q200 68 228 82 L236 142 Q200 154 164 142 Z" fill="#22c55e" stroke="#14532d" stroke-width="4"/>
+            <text x="200" y="122" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">7</text>
+            <circle cx="200" cy="48" r="29" fill="#f2c29b" stroke="#9a3412" stroke-width="3"/>
+            <path d="M171 43 Q178 14 207 19 Q232 23 229 47 Q214 31 196 34 Q178 36 171 43Z" fill="#3f2a1d"/>
+            <circle cx="190" cy="50" r="3.5" fill="#111"/><circle cx="211" cy="50" r="3.5" fill="#111"/>
+            <path d="M189 62 Q200 71 212 62" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="180" cy="60" r="6" fill="#fda4af" opacity=".8"/><circle cx="221" cy="60" r="6" fill="#fda4af" opacity=".8"/>
+          </g>
+          <line id="demo-arm-l" stroke="#f2c29b" stroke-width="12" stroke-linecap="round"/><line id="demo-arm-r" stroke="#f2c29b" stroke-width="12" stroke-linecap="round"/>
+          <circle id="demo-hand-l" r="10" fill="#f2c29b" stroke="#9a3412" stroke-width="2"/><circle id="demo-hand-r" r="10" fill="#f2c29b" stroke="#9a3412" stroke-width="2"/>
+          <g id="demo-ball"><circle r="21" fill="#fff" stroke="#111827" stroke-width="4"/><polygon points="0,-9 9,-3 6,8 -6,8 -9,-3" fill="#111827"/><circle cx="-14" cy="-10" r="4" fill="#111827"/><circle cx="15" cy="10" r="4" fill="#111827"/><circle cx="14" cy="-12" r="3.5" fill="#111827"/></g>
+          <g id="demo-shoe-l"><ellipse rx="19" ry="10" fill="#2563eb" stroke="#172554" stroke-width="3"/><path d="M-14 5h28" stroke="#fff" stroke-width="4"/></g>
+          <g id="demo-shoe-r"><ellipse rx="19" ry="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><path d="M-14 5h28" stroke="#fff" stroke-width="4"/></g>
+        </svg>
+        <ol class="demo-steps" id="demo-steps"></ol>
+        <div class="demo-controls">
+          <button id="btn-demo-play" type="button">⏸ Pause demo</button>
+          <button id="btn-demo-speed" class="alt" type="button">🐢 Slow</button>
+          <button id="btn-demo-replay" class="alt" type="button">↻ Replay</button>
+          <button id="btn-demo-hear" class="alt" type="button">🔊 Hear steps</button>
+        </div>
+        <div class="demo-legend">🔵 blue shoe = left foot &nbsp; 🔴 red shoe = right foot</div>
+      </div>
       <p class="instruction" id="drill-instruction"></p>
       <div class="tip" id="drill-tip"></div>
       <p class="target-line" id="drill-target"></p>
+      <div class="setup-box">📷 <b>Camera setup:</b> Put the iPad low, leaning back, pointing at your feet and the ball. Stand about 6 feet of space, in good light, so your feet and ball are in the <b>lower half</b> of the camera. Follow the green target!</div>
 
       <div class="choice-label">⏱️ How long?</div>
       <div class="choices">
@@ -259,7 +376,7 @@
 
       <div class="choice-label">📷 How do we count?</div>
       <div class="choices">
-        <button class="choice sel" id="mode-camera" type="button">📷 Camera<small>Move in the box, we count!</small></button>
+        <button class="choice sel" id="mode-camera" type="button">📷 Camera<small>Hit the green target!</small></button>
         <button class="choice" id="mode-tap" type="button">👆 Tap<small>Tap the big button each rep</small></button>
       </div>
 
@@ -279,9 +396,36 @@
 
     <div class="video-box" id="video-box">
       <video id="cam-video" autoplay playsinline muted></video>
-      <div class="zone" id="cam-zone"></div>
-      <div class="zone-label">⭐ Move in the box! ⭐</div>
+      <div class="zone zone-back" id="zone-back"><span class="zlab">⬆ BACK</span></div>
+      <div class="zone zone-left" id="zone-left"><span class="zlab">⬅ LEFT</span></div>
+      <div class="zone zone-center" id="zone-center"><span class="zlab">⭐ CENTER</span></div>
+      <div class="zone zone-right" id="zone-right"><span class="zlab">RIGHT ➡</span></div>
+      <div class="zone zone-front" id="zone-front"><span class="zlab">⬇ FRONT</span></div>
+      <span class="cone" style="left:5%">🚧</span>
+      <span class="cone" style="right:5%">🚧</span>
+      <span class="feet-mark" style="left:38%">👟</span>
+      <span class="feet-mark" style="right:38%">👟</span>
+      <div class="tracker" id="tracker"></div>
+      <div class="zone-label" id="zone-label">🎯 Get ready!</div>
+      <div class="calib" id="calib">
+        <h3>⚽ Put the ball in the circle</h3>
+        <p>iPad low, pointing at your feet. Stand back so feet + ball are in the lower camera. Good light, about 6 feet of space.</p>
+        <div class="ball-circle" id="ball-circle">⚽</div>
+        <p id="calib-msg">Show the ball in the circle…</p>
+        <div class="row">
+          <button id="btn-calib-ready" type="button">✅ Ready!</button>
+          <button id="btn-calib-tap" type="button" class="alt">👆 Use tap instead</button>
+        </div>
+      </div>
     </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="hud" id="hud">
+      <div class="stat"><div class="big" id="hud-points">0</div><div class="lab">Points</div></div>
+      <div class="stat"><div class="big" id="hud-combo">🔥 0</div><div class="lab">Combo</div></div>
+      <div class="stat"><div class="big" id="hud-pace">0</div><div class="lab">Reps / min</div></div>
+    </div>
+    <div class="pace-outer" id="pace-outer"><div class="pace-bar" id="pace-bar"></div></div>
+    <div class="pace-lab" id="pace-lab">Speed meter</div>
     <div class="motion-outer" id="motion-outer"><div class="motion-bar" id="motion-bar"></div></div>
     <div class="cam-msg" id="cam-msg"></div>
 
@@ -307,7 +451,7 @@
       <input type="range" id="sens-slider" min="1" max="10" step="1" value="7">
       <div class="sens-ends"><span>Less sensitive</span><span>More sensitive</span></div>
     </div>
-    <p class="privacy">🔒 No video is saved or uploaded. The camera only counts movement in the box.</p>
+    <p class="privacy">🔒 No video is saved or uploaded. The camera only counts movement at the green target.</p>
   </section>
 
   <!-- FINISH -->
@@ -316,6 +460,7 @@
     <div class="finish-stars" id="finish-stars"></div>
     <div class="finish-title" id="finish-title">Great job!</div>
     <p class="finish-sub" id="finish-sub"></p>
+    <p class="finish-sub" id="finish-grade"></p>
     <div class="stat-row">
       <div class="stat"><div class="big" id="fin-reps">0</div><div class="lab">Reps</div></div>
       <div class="stat"><div class="big" id="fin-score">0</div><div class="lab">Score</div></div>
@@ -447,6 +592,37 @@ var DRILLS = [
     tip:"💡 Tip: Soft taps, like patting the ball. Keep your balance on one leg." }
 ];
 
+/* Target sequences: one green target at a time, in order, repeating. */
+var SEQUENCES = {
+  "toe-taps": ["left","right"],
+  "foundation": ["left","right"],
+  "sole-rolls": ["left","right"],
+  "little-kicks": ["left","right"],
+  "drag-backs": ["front","back"],
+  "side-rolls": ["left","right"],
+  "cone-dribble": ["left","center","right","center"],
+  "wall-passes": ["front","center"],
+  "step-overs": ["left","right"],
+  "inside-outside": ["center","left","center","right"],
+  "juggle-catch": ["center"],
+  "l-turn": ["back","left","back","right"],
+  "cruyff": ["front","back","left","front","back","right"],
+  "scissors": ["left","right"],
+  "v-pulls": ["back","front"],
+  "fast-feet": ["left","right"],
+  "juggle-challenge": ["center"],
+  "figure-eight": ["left","center","right","center"],
+  "rainbow": ["back","center"],
+  "sole-juggle": ["left","right"]
+};
+var ZONE_INFO = {
+  left:   { label: "⬅ LEFT!",   say: "Left",   x0: 3,  x1: 31, y0: 42, y1: 90 },
+  center: { label: "⭐ CENTER!", say: "Center", x0: 36, x1: 64, y0: 42, y1: 90 },
+  right:  { label: "RIGHT! ➡",  say: "Right",  x0: 69, x1: 97, y0: 42, y1: 90 },
+  front:  { label: "⬇ FRONT!",  say: "Front",  x0: 36, x1: 64, y0: 72, y1: 97 },
+  back:   { label: "⬆ BACK!",   say: "Back",   x0: 36, x1: 64, y0: 13, y1: 47 }
+};
+
 /* ---------- State ---------- */
 var STORAGE_KEY = "simplykick_v1";
 var PROFILE_KEYS = ["linden", "jaelin"];
@@ -501,6 +677,7 @@ function escapeHtml(s) {
   });
 }
 function showScreen(id) {
+  if (id !== "screen-drill" && typeof stopDemo === "function") stopDemo();
   var screens = document.querySelectorAll(".screen");
   for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
   $(id).classList.add("active");
@@ -633,6 +810,16 @@ function renderHome() {
     " • Goal: " + next.target + " reps in 60 seconds. Tap to play!</div>";
   $("upnext-card").onclick = function () { openDrill(next); };
 
+  var pl = $("playlist-list"); pl.innerHTML = "";
+  var picks = DRILLS.filter(function (d) { return (p.best[d.id] || 0) < 3; }).slice(0, 3);
+  if (!picks.length) picks = DRILLS.slice(0, 3);
+  picks.forEach(function (d, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.textContent = (i + 1) + ". " + d.icon + " " + d.name + "  •  Level " + d.level + " " + LEVELS[d.level - 1];
+    b.addEventListener("click", (function (drill) { return function () { openDrill(drill); }; })(d));
+    pl.appendChild(b);
+  });
+
   var host = $("drill-sections");
   host.innerHTML = "";
   for (var lv = 1; lv <= 5; lv++) {
@@ -656,6 +843,7 @@ function renderHome() {
         '<div class="icon">' + d.icon + "</div>" +
         '<div class="dname">' + escapeHtml(d.name) + "</div>" +
         '<div class="ddesc">' + escapeHtml(d.instruction) + "</div>" +
+        '<div class="mini-demo"><span class="mini-ball">⚽</span><span class="mini-arrow">' + ((DEMOS[d.id]||{}).glyph || "↔") + '</span><span>▶ Watch demo</span></div>' +
         '<div class="dmeta"><span>🎯 ' + d.target + ' reps / 60s</span>' +
         '<span class="stars">' + starsHtml(p.best[d.id] || 0) + "</span></div>";
       card.addEventListener("click", (function (drill) {
@@ -667,6 +855,186 @@ function renderHome() {
   }
   updateMuteButtons();
 }
+
+
+/* ---------- Cartoon demo library (original SVG rig, no external assets) ---------- */
+var DEMOS = {
+ "toe-taps":{pattern:"toe",glyph:"👟⬆⬇",steps:["Ball in front","Tap top: blue, red","Stay light and quick"]},
+ "foundation":{pattern:"foundation",glyph:"⬅⚽➡",steps:["Feet apart","Inside blue to inside red","Soft touches, ball stays close"]},
+ "sole-rolls":{pattern:"soleroll",glyph:"🦶↔",steps:["Sole on top of ball","Roll side to side","Switch feet"]},
+ "little-kicks":{pattern:"littlekicks",glyph:"⚽↔👟",steps:["Tiny inside kick","Stop with other foot","Kick it back"]},
+ "drag-backs":{pattern:"drag",glyph:"⬆⬇",steps:["Sole on ball","Drag it back","Push it forward"]},
+ "side-rolls":{pattern:"sideroll",glyph:"⬅🦶➡",steps:["Sole on top","Roll across your body","Catch and roll back"]},
+ "cone-dribble":{pattern:"cone8",glyph:"∞🚧",steps:["Two cones down","Dribble around in a figure-8","Tiny touches"]},
+ "wall-passes":{pattern:"wall",glyph:"⚽➡🧱",steps:["Pass to the wall","Stop the return","Pass again"]},
+ "step-overs":{pattern:"stepover",glyph:"🔄⚽",steps:["Circle foot around ball","Do not touch it","Take ball the other way"]},
+ "inside-outside":{pattern:"insideoutside",glyph:"👣↔",steps:["Inside of foot","Outside of same foot","Switch feet"]},
+ "juggle-catch":{pattern:"jugglecatch",glyph:"🤲⚽👟",steps:["Drop the ball","Kick up gently","Catch it"]},
+ "l-turn":{pattern:"lturn",glyph:"📐",steps:["Drag ball back","Push it sideways","Ball draws an L"]},
+ "cruyff":{pattern:"cruyff",glyph:"🎭↩",steps:["Pretend to kick","Drag behind standing leg","Turn and chase"]},
+ "scissors":{pattern:"scissors",glyph:"✂️⚽",steps:["Step over the ball","Step over other foot","Take it away fast"]},
+ "v-pulls":{pattern:"vpull",glyph:"✅",steps:["Drag ball back","Push forward at an angle","Make a V"]},
+ "fast-feet":{pattern:"fastfeet",glyph:"⚡👟",steps:["Toe taps, fast!","Blue, red, blue, red","Ball stays in place"]},
+ "juggle-challenge":{pattern:"juggle",glyph:"⚽⬆👟",steps:["Kick ball up softly","Alternate feet","Keep it low"]},
+ "figure-eight":{pattern:"fig8fast",glyph:"♾️🚧",steps:["Fast figure-8","Around both cones","Tiny touches on turns"]},
+ "rainbow":{pattern:"rainbow",glyph:"🌈⚽",steps:["Roll ball up back leg","Flick over your head","Catch or bounce, go again"]},
+ "sole-juggle":{pattern:"solejuggle",glyph:"🦶⬇⚽",steps:["Ball bounces up","Tap down with your sole","Alternate feet"]}
+};
+function dOsc(t){ return 0.5-0.5*Math.cos(2*Math.PI*t); }
+function dLerp(a,b,u){ return a+(b-a)*u; }
+function dKey(t,pts){ /* cyclic keyframes, pts=[[x,y],...] evenly spaced */
+  var n=pts.length, f=((t%1)+1)%1*n, i=Math.floor(f)%n, u=f-Math.floor(f);
+  u=u*u*(3-2*u); var a=pts[i], b=pts[(i+1)%n];
+  return [dLerp(a[0],b[0],u), dLerp(a[1],b[1],u)];
+}
+function demoPose(pattern,t){
+  var P={ball:[200,202],fl:[168,220],fr:[232,220],hl:[156,130],hr:[244,130],lean:0,cones:false,wall:false,ta:[150,218],tb:[250,218]};
+  var s,side,u;
+  switch(pattern){
+    case "toe": case "fastfeet":
+      var freq=(pattern==="fastfeet")?4:2, lift=(pattern==="fastfeet")?34:44;
+      s=Math.sin(2*Math.PI*freq*t);
+      P.fl=[186,220-lift*Math.max(0,s)]; P.fr=[214,220-lift*Math.max(0,-s)];
+      if(pattern==="fastfeet"){ P.hl=[156,130-16*Math.max(0,-s)]; P.hr=[244,130-16*Math.max(0,s)]; }
+      P.ta=[186,202]; P.tb=[214,202]; break;
+    case "foundation":
+      P.ball=[168+64*dOsc(t),204];
+      P.fl=[150+14*Math.max(0,Math.sin(2*Math.PI*t)),220-8*Math.max(0,Math.sin(2*Math.PI*t))];
+      P.fr=[250-14*Math.max(0,-Math.sin(2*Math.PI*t)),220-8*Math.max(0,-Math.sin(2*Math.PI*t))]; break;
+    case "soleroll": case "sideroll":
+      var wide=(pattern==="sideroll")?68:42;
+      P.ball=[200-wide+2*wide*dOsc(t),204];
+      if(t<0.5){ P.fl=[P.ball[0],178]; P.fr=[248,220]; } else { P.fr=[P.ball[0],178]; P.fl=[152,220]; }
+      P.ta=[200-wide,218]; P.tb=[200+wide,218]; break;
+    case "littlekicks":
+      u=dOsc(t); P.ball=[164+72*u,204];
+      P.fl=[150+18*Math.max(0,Math.sin(2*Math.PI*t)),220-10*Math.max(0,Math.sin(2*Math.PI*t))];
+      P.fr=[250-18*Math.max(0,-Math.sin(2*Math.PI*t)),220-10*Math.max(0,-Math.sin(2*Math.PI*t))]; break;
+    case "drag":
+      u=dOsc(t*2); P.ball=[200,214-38*u];
+      if(t<0.5){ P.fl=[200,188-38*u]; P.fr=[238,220]; } else { P.fr=[200,188-38*u]; P.fl=[162,220]; }
+      P.ta=[200,218]; P.tb=[200,176]; break;
+    case "cone8": case "fig8fast":
+      var laps=(pattern==="fig8fast")?2:1, amp=(pattern==="fig8fast")?88:76;
+      P.cones=true; P.ball=[200+amp*Math.sin(2*Math.PI*laps*t),204+15*Math.sin(4*Math.PI*laps*t)];
+      P.fl=[P.ball[0]-28,224]; P.fr=[P.ball[0]+28,224];
+      P.hl=[156,132+8*Math.sin(2*Math.PI*laps*t)]; P.hr=[244,132-8*Math.sin(2*Math.PI*laps*t)];
+      P.ta=[122,218]; P.tb=[278,218]; break;
+    case "wall":
+      P.wall=true; u=dOsc(t); P.ball=[222+98*u,202]; P.fl=[168,220];
+      P.fr=[232+22*Math.max(0,Math.sin(2*Math.PI*t)),220-14*Math.max(0,Math.sin(2*Math.PI*t))];
+      P.ta=[222,218]; P.tb=[322,218]; break;
+    case "stepover":
+      side=(t<0.5)?1:-1; u=(t*2)%1;
+      var ang=Math.PI*(0.15+1.7*u);
+      var foot=[200+side*52*Math.cos(ang),198-42*Math.sin(ang)];
+      if(side>0){ P.fr=foot; P.fl=[162,220]; } else { P.fl=foot; P.fr=[238,220]; }
+      P.ball=[200+(u>0.78?(u-0.78)/0.22*side*44:0),204]; P.lean=side*5*Math.sin(Math.PI*u); break;
+    case "insideoutside":
+      P.ball=dKey(t,[[188,204],[176,204],[212,204],[224,204]]);
+      P.fl=dKey(t,[[168,214],[146,214],[158,220],[158,220]]);
+      P.fr=dKey(t,[[242,220],[242,220],[232,214],[254,214]]); break;
+    case "jugglecatch":
+      P.ball=dKey(t,[[200,128],[200,196],[200,150],[200,128]]);
+      P.fr=dKey(t,[[232,220],[214,206],[232,220],[232,220]]);
+      P.hl=dKey(t,[[178,132],[156,130],[178,132],[178,132]]);
+      P.hr=dKey(t,[[222,132],[244,130],[222,132],[222,132]]); break;
+    case "lturn":
+      P.ball=dKey(t,[[236,214],[236,176],[158,176],[158,214]]);
+      P.fr=[P.ball[0]+8,P.ball[1]-24]; P.fl=[168,220]; P.ta=[236,176]; P.tb=[158,176]; break;
+    case "cruyff":
+      P.ball=dKey(t,[[248,204],[248,204],[196,190],[146,204],[146,204],[200,214]]);
+      P.fr=dKey(t,[[232,220],[268,196],[214,178],[168,214],[232,220],[232,220]]);
+      P.lean=dKey(t,[[0,0],[7,0],[-7,0],[-10,0],[0,0],[0,0]])[0];
+      P.ta=[248,218]; P.tb=[146,218]; break;
+    case "scissors":
+      P.fl=dKey(t,[[162,220],[196,172],[238,220],[162,220]]);
+      P.fr=dKey(t,[[238,220],[238,220],[204,172],[162,220]]);
+      P.ball=dKey(t,[[200,204],[200,204],[252,204],[148,204]]);
+      P.lean=8*Math.sin(2*Math.PI*t); break;
+    case "vpull":
+      P.ball=dKey(t,[[200,214],[200,176],[258,214],[200,176],[142,214],[200,176]]);
+      if(t<0.5){ P.fr=[P.ball[0],P.ball[1]-25]; P.fl=[164,220]; }
+      else { P.fl=[P.ball[0],P.ball[1]-25]; P.fr=[236,220]; }
+      P.ta=[142,218]; P.tb=[258,218]; break;
+    case "juggle":
+      s=Math.abs(Math.sin(2*Math.PI*2*t)); P.ball=[200,196-78*s];
+      var up=Math.sin(2*Math.PI*2*t);
+      P.fl=[184,220-26*Math.max(0,up)]; P.fr=[216,220-26*Math.max(0,-up)];
+      P.ta=[184,218]; P.tb=[216,218]; break;
+    case "rainbow":
+      P.ball=dKey(t,[[238,212],[230,158],[200,52],[164,142],[158,212],[200,214]]);
+      P.fr=dKey(t,[[238,220],[224,176],[238,220],[238,220],[238,220],[238,220]]);
+      P.hl=dKey(t,[[156,130],[156,130],[168,104],[178,128],[178,132],[156,130]]);
+      P.hr=dKey(t,[[244,130],[244,130],[232,104],[222,128],[222,132],[244,130]]);
+      P.lean=dKey(t,[[0,0],[6,0],[0,0],[-6,0],[0,0],[0,0]])[0]; break;
+    case "solejuggle":
+      s=Math.abs(Math.sin(2*Math.PI*2*t)); P.ball=[200,208-48*s];
+      if(Math.sin(2*Math.PI*2*t)>0){ P.fl=[192,P.ball[1]-26]; P.fr=[236,220]; }
+      else { P.fr=[208,P.ball[1]-26]; P.fl=[164,220]; } break;
+  }
+  return P;
+}
+var demoState={playing:false,speed:1,phase:0,last:0,raf:0,drill:null};
+function demoSetLine(id,x1,y1,x2,y2){ var e=$(id); e.setAttribute("x1",x1);e.setAttribute("y1",y1);e.setAttribute("x2",x2);e.setAttribute("y2",y2); }
+function demoDraw(t){
+  if(!demoState.drill) return;
+  var demo=DEMOS[demoState.drill.id]||DEMOS["toe-taps"];
+  var P=demoPose(demo.pattern,t), Q=demoPose(demo.pattern,t+0.012);
+  $("demo-cones").style.display=P.cones?"":"none";
+  $("demo-wall").style.display=P.wall?"":"none";
+  [["demo-target-a",P.ta],["demo-target-b",P.tb]].forEach(function(pair,i){
+    var e=$(pair[0]); e.setAttribute("cx",pair[1][0]); e.setAttribute("cy",pair[1][1]);
+    var flash=(Math.floor(t*4)%2===i);
+    e.setAttribute("stroke",flash?"#22c55e":"#86efac"); e.setAttribute("opacity",flash?"1":"0.45");
+  });
+  var vx=Q.ball[0]-P.ball[0], vy=Q.ball[1]-P.ball[1], mag=Math.sqrt(vx*vx+vy*vy);
+  var arrow=$("demo-arrow");
+  if(mag>0.7){ arrow.style.display=""; demoSetLine("demo-arrow",P.ball[0]+vx/mag*30,P.ball[1]+vy/mag*30-26,P.ball[0]+vx/mag*62,P.ball[1]+vy/mag*62-26); }
+  else arrow.style.display="none";
+  /* legs: hip -> knee (midpoint pushed forward) -> shoe */
+  [[186,P.fl,"demo-thigh-l","demo-shin-l","demo-shoe-l"],[214,P.fr,"demo-thigh-r","demo-shin-r","demo-shoe-r"]].forEach(function(L){
+    var knee=[(L[0]+L[1][0])/2+6,(142+L[1][1])/2];
+    demoSetLine(L[2],L[0],142,knee[0],knee[1]); demoSetLine(L[3],knee[0],knee[1],L[1][0],L[1][1]);
+    $(L[4]).setAttribute("transform","translate("+L[1][0]+","+L[1][1]+")");
+  });
+  demoSetLine("demo-arm-l",176,94,P.hl[0],P.hl[1]); demoSetLine("demo-arm-r",224,94,P.hr[0],P.hr[1]);
+  $("demo-hand-l").setAttribute("cx",P.hl[0]); $("demo-hand-l").setAttribute("cy",P.hl[1]);
+  $("demo-hand-r").setAttribute("cx",P.hr[0]); $("demo-hand-r").setAttribute("cy",P.hr[1]);
+  $("demo-upper").setAttribute("transform","rotate("+P.lean+" 200 142)");
+  $("demo-ball").setAttribute("transform","translate("+P.ball[0]+","+P.ball[1]+") rotate("+(P.ball[0]*2.2)+")");
+  var stepIdx=Math.min(2,Math.floor(t*3));
+  var items=$("demo-steps").children;
+  for(var i=0;i<items.length;i++) items[i].classList.toggle("on",i===stepIdx);
+}
+function demoLoop(now){
+  if(!demoState.playing) return;
+  if(!demoState.last) demoState.last=now;
+  var dt=Math.min(80,now-demoState.last); demoState.last=now;
+  demoState.phase=(demoState.phase+dt/3600*demoState.speed)%1;
+  demoDraw(demoState.phase);
+  demoState.raf=requestAnimationFrame(demoLoop);
+}
+function demoSetPlaying(on){
+  demoState.playing=on; demoState.last=0;
+  $("btn-demo-play").textContent=on?"⏸ Pause demo":"▶ Play demo";
+  if(demoState.raf) cancelAnimationFrame(demoState.raf);
+  if(on) demoState.raf=requestAnimationFrame(demoLoop); else demoDraw(demoState.phase);
+}
+function setupDemo(drill){
+  demoState.drill=drill; demoState.phase=0;
+  var demo=DEMOS[drill.id]||DEMOS["toe-taps"];
+  $("demo-steps").innerHTML=demo.steps.map(function(st,i){
+    return "<li><b>"+(i+1)+"</b>"+escapeHtml(st)+"</li>"; }).join("");
+  var pts=[];
+  for(var i=0;i<=60;i++){ var bp=demoPose(demo.pattern,i/60).ball; pts.push(bp[0].toFixed(1)+","+bp[1].toFixed(1)); }
+  $("demo-trail").setAttribute("points",pts.join(" "));
+  demoDraw(0);
+  var reduced=false;
+  try{ reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  demoSetPlaying(!reduced);
+}
+function stopDemo(){ if(demoState.playing) demoSetPlaying(false); }
 
 /* ---------- Drill detail ---------- */
 function openDrill(drill) {
@@ -685,6 +1053,7 @@ function openDrill(drill) {
   updateChoiceButtons();
   updateMuteButtons();
   showScreen("screen-drill");
+  setupDemo(drill);
 }
 function updateChoiceButtons() {
   $("dur-30").classList.toggle("sel", chosenSeconds === 30);
@@ -705,10 +1074,43 @@ function setReps(n) {
   void c.offsetWidth;
   c.classList.add("pop");
 }
-function addRep() {
+function activeZone() {
+  if (!round || !round.sequence) return "left";
+  return round.sequence[round.seqIdx % round.sequence.length];
+}
+function showTarget() {
+  var z = activeZone();
+  Object.keys(ZONE_INFO).forEach(function (k) {
+    var el = $("zone-" + k);
+    if (el) el.classList.toggle("active", k === z);
+  });
+  $("zone-label").textContent = "🎯 " + ZONE_INFO[z].label;
+}
+function feedback(msg) { $("feedback").textContent = msg; }
+function updateHud() {
+  if (!round) return;
+  $("hud-points").textContent = String(round.points);
+  $("hud-combo").textContent = "🔥 " + round.combo;
+  var elapsed = Math.max(1, round.totalSeconds - round.secondsLeft);
+  var rpm = round.running ? Math.round(round.reps / elapsed * 60) : 0;
+  var goalPace = round.target / round.totalSeconds * 60;
+  $("hud-pace").textContent = String(rpm);
+  $("pace-bar").style.width = Math.min(100, rpm / (goalPace * 1.5) * 100) + "%";
+  $("pace-lab").textContent = "⚡ Speed: " + rpm + " reps/min • goal pace " + Math.round(goalPace);
+}
+function addRep(source) {
   if (!round || round.paused || !round.running) return;
   setReps(round.reps + 1);
+  round.combo += 1;
+  round.bestCombo = Math.max(round.bestCombo, round.combo);
+  round.points += 10 + Math.min(round.combo, 5) * 2;
+  if (source === "camera") round.hits += 1;
   beep(990, 70, 0);
+  var cheers = ["Nice! ⭐", "Yes! 🎉", "Great touch! ⚽", "Keep going! 🔥", "Super! 🌟"];
+  feedback(cheers[round.reps % cheers.length] + "  +" + (10 + Math.min(round.combo, 5) * 2) + " pts");
+  if (round.combo > 0 && round.combo % 10 === 0) speak(round.combo + " combo! Amazing!");
+  if (round.mode === "camera") { round.seqIdx += 1; showTarget(); }
+  updateHud();
   if (round.reps === round.target) { beep(1320, 200, 0); speak("Goal reached! Keep going!"); }
 }
 
@@ -740,6 +1142,8 @@ function useTapMode(message) {
   $("motion-outer").style.display = "none";
   $("sens-row").style.display = "none";
   $("btn-tap").style.display = "block";
+  $("calib").classList.remove("show");
+  $("tracker").style.display = "none";
   if (message) {
     var m = $("cam-msg");
     m.textContent = message;
@@ -768,14 +1172,32 @@ function startCamera() {
   });
 }
 
-/* Frame-difference motion counting inside the on-screen target zone. */
+/* Frame-difference motion per target zone + motion-centroid tracker.
+   Video is displayed mirrored (scaleX(-1)); canvas frames are raw, so
+   screen x = 100 - raw x. Zone regions below are screen coordinates and
+   are converted when sampling. No video is saved. */
 var motionCanvas = document.createElement("canvas");
 motionCanvas.width = 160; motionCanvas.height = 120;
 var motionCtx = motionCanvas.getContext("2d", { willReadFrequently: true });
 
+function zoneMotion(frame, prev, z) {
+  /* screen % -> raw canvas px (mirror x) */
+  var rx0 = Math.round((100 - z.x1) / 100 * 160), rx1 = Math.round((100 - z.x0) / 100 * 160);
+  var ry0 = Math.round(z.y0 / 100 * 120), ry1 = Math.round(z.y1 / 100 * 120);
+  var sum = 0, count = 0;
+  for (var y = ry0; y < ry1; y += 3) {
+    for (var x = rx0; x < rx1; x += 3) {
+      var i = (y * 160 + x) * 4;
+      sum += Math.abs(frame[i] - prev[i]) + Math.abs(frame[i + 1] - prev[i + 1]) +
+             Math.abs(frame[i + 2] - prev[i + 2]);
+      count++;
+    }
+  }
+  return count ? (sum / count / 3) : 0;
+}
+
 function startMotionWatch() {
   var video = $("cam-video");
-  var zone = $("cam-zone");
   var lastSample = 0;
   function tick(now) {
     if (!round || !round.stream) return;
@@ -787,29 +1209,77 @@ function startMotionWatch() {
       motionCtx.drawImage(video, 0, 0, 160, 120);
       var frame = motionCtx.getImageData(0, 0, 160, 120).data;
       if (round.prevFrame) {
-        /* Zone matches the overlay: x 22%-78%, y 18%-92% of the frame. */
-        var x0 = 35, x1 = 125, y0 = 22, y1 = 110;
-        var sum = 0, count = 0;
-        for (var y = y0; y < y1; y += 3) {
-          for (var x = x0; x < x1; x += 3) {
+        var prev = round.prevFrame;
+        /* Motion centroid in lower frame (ball/feet area), screen coords. */
+        var mx = 0, my = 0, mass = 0;
+        for (var y = 42; y < 118; y += 3) {
+          for (var x = 4; x < 156; x += 3) {
             var i = (y * 160 + x) * 4;
-            sum += Math.abs(frame[i] - round.prevFrame[i]) +
-                   Math.abs(frame[i + 1] - round.prevFrame[i + 1]) +
-                   Math.abs(frame[i + 2] - round.prevFrame[i + 2]);
-            count++;
+            var d = Math.abs(frame[i] - prev[i]) + Math.abs(frame[i + 1] - prev[i + 1]) +
+                    Math.abs(frame[i + 2] - prev[i + 2]);
+            if (d > 90) { mx += (160 - x) * d; my += y * d; mass += d; }
           }
         }
-        var diff = count ? (sum / count / 3) : 0; /* average per-channel change */
-        $("motion-bar").style.width = Math.min(100, diff * 4) + "%";
+        var centroid = null;
+        if (mass > 4000) centroid = { x: (mx / mass) / 160 * 100, y: (my / mass) / 120 * 100 };
+        var tracker = $("tracker");
+        if (centroid && !round.calibrating) {
+          tracker.style.display = "block";
+          tracker.style.left = centroid.x + "%";
+          tracker.style.top = centroid.y + "%";
+        } else tracker.style.display = "none";
+
+        if (round.calibrating) {
+          /* Ball-in-circle proxy: steady-ish motion/presence in center circle area. */
+          var cDiff = zoneMotion(frame, prev, { x0: 36, x1: 64, y0: 38, y1: 82 });
+          if (centroid && centroid.x > 34 && centroid.x < 66 && centroid.y > 36 && centroid.y < 84) {
+            round.calibHits += 1;
+          } else if (cDiff > 2) round.calibHits = Math.max(0, round.calibHits - 1);
+          if (round.calibHits >= 6) {
+            $("ball-circle").classList.add("found");
+            $("calib-msg").textContent = "✅ Ball found! Feet in view? Tap Ready!";
+          }
+          round.prevFrame = frame;
+          return;
+        }
+
+        var diffs = {};
+        Object.keys(ZONE_INFO).forEach(function (k) { diffs[k] = zoneMotion(frame, prev, ZONE_INFO[k]); });
+        var z = activeZone(), zi = ZONE_INFO[z];
+        var activeDiff = diffs[z];
+        $("motion-bar").style.width = Math.min(100, activeDiff * 4) + "%";
         var sensitivity = parseInt($("sens-slider").value, 10) || 7;
-        var threshold = 30 - sensitivity * 2.4; /* slider 1 -> 27.6, 7 -> 13.2, 10 -> 6 */
-        var cooldownMs = 750;
-        if (round.running && !round.paused && diff > threshold &&
-            now - round.lastCountAt > cooldownMs) {
+        var threshold = 30 - sensitivity * 2.4;
+        var maxOther = 0, otherZone = null;
+        Object.keys(diffs).forEach(function (k) {
+          if (k === z) return;
+          /* front/back overlap center; do not let the overlap veto a hit */
+          if ((z === "front" || z === "back") && k === "center") return;
+          if (z === "center" && (k === "front" || k === "back")) return;
+          if (diffs[k] > maxOther) { maxOther = diffs[k]; otherZone = k; }
+        });
+        var inTarget = centroid && centroid.x >= zi.x0 && centroid.x <= zi.x1 &&
+                       centroid.y >= zi.y0 && centroid.y <= zi.y1;
+        var hit = activeDiff > threshold &&
+          (inTarget || (activeDiff > threshold * 1.25 && activeDiff >= maxOther * 0.9));
+        if (round.running && !round.paused && hit && now - round.lastCountAt > 600) {
           round.lastCountAt = now;
-          addRep();
-          zone.classList.add("flash");
-          setTimeout(function () { zone.classList.remove("flash"); }, 220);
+          var el = $("zone-" + z);
+          el.classList.add("flash");
+          setTimeout(function () { el.classList.remove("flash"); }, 220);
+          addRep("camera");
+        } else if (round.running && !round.paused && otherZone &&
+                   maxOther > threshold * 1.5 && maxOther > activeDiff * 1.7 &&
+                   now - round.lastWrongAt > 1200) {
+          round.lastWrongAt = now;
+          round.wrong += 1;
+          round.combo = 0;
+          var wel = $("zone-" + otherZone);
+          wel.classList.add("wrong");
+          setTimeout(function () { wel.classList.remove("wrong"); }, 350);
+          feedback("🎯 Try " + ZONE_INFO[z].label);
+          if (now - round.lastSayAt > 4000) { round.lastSayAt = now; speak("Try " + zi.say); }
+          updateHud();
         }
       }
       round.prevFrame = frame;
@@ -833,7 +1303,14 @@ function startRound() {
     stream: null,
     rafId: null,
     prevFrame: null,
-    lastCountAt: 0
+    lastCountAt: 0,
+    lastWrongAt: 0,
+    lastSayAt: 0,
+    sequence: SEQUENCES[currentDrill.id] || ["left", "right"],
+    seqIdx: 0,
+    points: 0, combo: 0, bestCombo: 0, hits: 0, wrong: 0,
+    calibrating: chosenMode === "camera",
+    calibHits: 0
   };
   $("round-name").textContent = currentDrill.icon + " " + currentDrill.name;
   $("round-target").textContent = "🎯 Goal: " + round.target + " reps";
@@ -843,6 +1320,10 @@ function startRound() {
   $("btn-pause").textContent = "⏸️ Pause";
   $("cam-msg").style.display = "none";
   $("motion-bar").style.width = "0%";
+  $("feedback").textContent = "";
+  $("ball-circle").classList.remove("found");
+  $("calib-msg").textContent = "Show the ball in the circle…";
+  showTarget(); updateHud();
 
   if (chosenMode === "camera") {
     $("video-box").style.display = "block";
@@ -855,11 +1336,22 @@ function startRound() {
   }
 
   showScreen("screen-round");
-  if (chosenMode === "camera") startCamera();
+  if (chosenMode === "camera") {
+    startCamera();
+    $("calib").classList.add("show");
+    speak("Put the ball in the circle. Feet and ball in the lower camera.");
+  } else {
+    beginCountdown();
+  }
+}
 
-  /* Countdown 3-2-1 with voice cues, then the timer starts. */
+function beginCountdown() {
+  if (!round) return;
+  round.calibrating = false;
+  $("calib").classList.remove("show");
+  showTarget();
   var n = 3;
-  $("countdown-drill").textContent = currentDrill.icon + " " + currentDrill.name + " — get ready!";
+  $("countdown-drill").textContent = currentDrill.icon + " " + currentDrill.name + " — hit the green target!";
   $("countdown-num").textContent = String(n);
   $("countdown").classList.add("show");
   speak(currentDrill.name + ". Get ready. 3");
@@ -876,7 +1368,7 @@ function startRound() {
       clearInterval(round.countdownId);
       round.countdownId = null;
       $("countdown-num").textContent = "GO!";
-      speak("Go!");
+      speak("Go! " + ZONE_INFO[activeZone()].say + "!");
       beep(1100, 350, 0);
       setTimeout(function () { $("countdown").classList.remove("show"); }, 550);
       beginTimer();
@@ -892,6 +1384,7 @@ function beginTimer() {
     round.secondsLeft = Math.max(0, round.secondsLeft - 0.1);
     $("round-timer").textContent = String(Math.ceil(round.secondsLeft));
     $("timer-bar").style.width = (round.secondsLeft / round.totalSeconds * 100) + "%";
+    updateHud();
     if (round.secondsLeft <= 5.05 && round.secondsLeft > 4.95) speak("5 seconds left!");
     if (round.secondsLeft <= 0) finishRound();
   }, 100);
@@ -900,11 +1393,18 @@ function beginTimer() {
 function finishRound() {
   if (!round) return;
   var reps = round.reps, target = round.target;
+  var points = round.points, hits = round.hits, wrong = round.wrong;
+  var bestCombo = round.bestCombo, totalSeconds = round.totalSeconds;
   endRoundCleanup();
   round = null;
 
   var stars = reps >= target ? 3 : (reps >= Math.ceil(target * 0.6) ? 2 : 1);
-  var score = reps * 10 + stars * 50;
+  var score = points + stars * 50;
+  var accuracy = (hits + wrong) > 0 ? Math.round(hits / (hits + wrong) * 100) : 100;
+  var pace = Math.round(reps / totalSeconds * 60);
+  var ratio = target ? reps / target : 0;
+  var grade = (ratio >= 1.15 && accuracy >= 85) ? "A+" : ratio >= 1 ? "A" :
+    ratio >= 0.85 ? "B+" : ratio >= 0.7 ? "B" : ratio >= 0.5 ? "C+" : "C";
 
   var p = profile();
   if (stars > (p.best[currentDrill.id] || 0)) p.best[currentDrill.id] = stars;
@@ -927,6 +1427,8 @@ function finishRound() {
   var starOut = "";
   for (var i = 1; i <= 3; i++) starOut += '<span class="' + (i <= stars ? "on" : "off") + '">★</span>';
   $("finish-stars").innerHTML = starOut;
+  $("finish-grade").textContent = "🏅 Grade " + grade + " • " + points + " points • ⚡ " + pace +
+    " reps/min • 🎯 " + accuracy + "% on target • 🔥 best combo " + bestCombo;
   $("fin-reps").textContent = String(reps);
   $("fin-score").textContent = String(score);
   $("fin-streak").textContent = "🔥 " + p.streak;
@@ -992,7 +1494,29 @@ function init() {
   $("dur-60").addEventListener("click", function () { chosenSeconds = 60; updateChoiceButtons(); beep(660, 80, 0); });
   $("mode-camera").addEventListener("click", function () { chosenMode = "camera"; updateChoiceButtons(); beep(660, 80, 0); });
   $("mode-tap").addEventListener("click", function () { chosenMode = "tap"; updateChoiceButtons(); beep(660, 80, 0); });
+
+  $("btn-demo-play").addEventListener("click", function () { demoSetPlaying(!demoState.playing); });
+  $("btn-demo-speed").addEventListener("click", function () {
+    demoState.speed = demoState.speed === 1 ? 0.45 : 1;
+    $("btn-demo-speed").textContent = demoState.speed === 1 ? "🐢 Slow" : "⚡ Normal speed";
+  });
+  $("btn-demo-replay").addEventListener("click", function () {
+    demoState.phase = 0; demoDraw(0); demoSetPlaying(true);
+  });
+  $("btn-demo-hear").addEventListener("click", function () {
+    if (!currentDrill) return;
+    if (state.muted) { state.muted = false; saveState(); updateMuteButtons(); }
+    var demo = DEMOS[currentDrill.id] || DEMOS["toe-taps"];
+    speak(currentDrill.name + ". " + currentDrill.instruction + " Steps: " +
+      demo.steps.map(function (st, i) { return (i + 1) + ". " + st; }).join(". "));
+  });
   $("btn-start").addEventListener("click", startRound);
+  $("btn-calib-ready").addEventListener("click", function () { if (round && round.calibrating) beginCountdown(); });
+  $("btn-calib-tap").addEventListener("click", function () {
+    if (!round) return;
+    useTapMode("👆 Tap mode — tap the big button for every rep!");
+    beginCountdown();
+  });
 
   $("btn-counter").addEventListener("click", addRep);
   $("btn-tap").addEventListener("click", addRep);
