@@ -287,15 +287,43 @@ var SLOTS = [
   {id:"dance", label:"Dance Monkey", emoji:"🐵", cls:"t-jungle"},
   {id:"disney", label:"Disney Favorites", emoji:"✨", cls:"t-magic"}
 ];
+/* Built-in songs: ready on every device.
+   Merged only into empty slots, so a parent-added song is never overridden.
+   removedBuiltins remembers a deliberate Grown-ups delete/replace. */
+var BUILTIN_SONGS = {
+  frozen:{id:"builtin-frozen", type:"youtube", videoId:"wSxyKsRrC4I",
+    title:"Frozen - Into the Unknown",
+    thumb:"https://i.ytimg.com/vi/wSxyKsRrC4I/hqdefault.jpg", lyrics:"", builtin:true},
+  moana:{id:"builtin-moana", type:"youtube", videoId:"pnZbiKKydWU",
+    title:"Moana - How Far I'll Go",
+    thumb:"https://i.ytimg.com/vi/pnZbiKKydWU/hqdefault.jpg", lyrics:"", builtin:true},
+  dance:{id:"builtin-dance", type:"youtube", videoId:"FiXCxfWWwPo",
+    title:"Dance Monkey",
+    thumb:"https://i.ytimg.com/vi/FiXCxfWWwPo/hqdefault.jpg", lyrics:"", builtin:true}
+};
+function builtinSong(slotId){
+  var b = BUILTIN_SONGS[slotId];
+  return b ? Object.assign({}, b) : null;
+}
 function defaultState(){
   return {xp:0, stars:0, streak:0, lastDay:"", warmupDay:"",
-    slots:{frozen:null,moana:null,dance:null,disney:null},
-    extras:[], range:null};
+    slots:{frozen:builtinSong("frozen"),moana:builtinSong("moana"),
+      dance:builtinSong("dance"),disney:null},
+    extras:[], range:null, removedBuiltins:[]};
+}
+function mergeBuiltins(){
+  if(!Array.isArray(state.removedBuiltins)) state.removedBuiltins = [];
+  if(!state.slots || typeof state.slots !== "object") state.slots = {};
+  Object.keys(BUILTIN_SONGS).forEach(function(slotId){
+    if(!state.slots[slotId] && state.removedBuiltins.indexOf(slotId) === -1)
+      state.slots[slotId] = builtinSong(slotId);
+  });
 }
 var state = defaultState();
 try{
   var raw = localStorage.getItem(LS_KEY);
-  if(raw){ var p = JSON.parse(raw); if(p && typeof p === "object"){ state = Object.assign(defaultState(), p); state.slots = Object.assign(defaultState().slots, p.slots||{}); if(!Array.isArray(state.extras)) state.extras=[]; } }
+  if(raw){ var p = JSON.parse(raw); if(p && typeof p === "object"){ state = Object.assign(defaultState(), p); state.slots = Object.assign({frozen:null,moana:null,dance:null,disney:null}, p.slots||{}); if(!Array.isArray(state.extras)) state.extras=[]; } }
+  mergeBuiltins();
 }catch(e){}
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 function todayStr(d){ d = d || new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
@@ -682,6 +710,7 @@ function addSong(){
 
   function finish(song){
     var old = (slot !== "extra") ? state.slots[slot] : null;
+    if(old && old.builtin && state.removedBuiltins.indexOf(slot) === -1) state.removedBuiltins.push(slot);
     if(old && old.type === "audio" && old.audioId) idbDelete("audio", old.audioId).catch(function(){});
     if(slot === "extra") state.extras.push(song);
     else state.slots[slot] = song;
@@ -734,7 +763,7 @@ function renderGrownSongList(){
       (SLOTS.filter(function(s){ return s.id === item.where; })[0] || {}).label || item.where;
     var row = document.createElement("div");
     row.className = "songrow";
-    row.innerHTML = '<div class="grow">'+esc(item.song.title || "My Song")+'<div class="note">'+esc(slotLabel)+' • '+(item.song.type === "youtube" ? "YouTube" : "Uploaded audio")+'</div></div>';
+    row.innerHTML = '<div class="grow">'+esc(item.song.title || "My Song")+'<div class="note">'+esc(slotLabel)+' • '+(item.song.builtin ? "Built-in • YouTube" : (item.song.type === "youtube" ? "YouTube" : "Uploaded audio"))+'</div></div>';
     var del = document.createElement("button");
     del.className = "del"; del.textContent = "Delete";
     del.onclick = function(){ deleteSong(item.where, item.song); };
@@ -745,7 +774,10 @@ function renderGrownSongList(){
 function deleteSong(where, song){
   if(song.type === "audio" && song.audioId) idbDelete("audio", song.audioId).catch(function(){});
   if(where === "extra") state.extras = state.extras.filter(function(s){ return s.id !== song.id; });
-  else if(state.slots[where] && state.slots[where].id === song.id) state.slots[where] = null;
+  else if(state.slots[where] && state.slots[where].id === song.id){
+    if(song.builtin && state.removedBuiltins.indexOf(where) === -1) state.removedBuiltins.push(where);
+    state.slots[where] = null;
+  }
   save(); renderGrownSongList();
   toast("Song deleted.");
 }
